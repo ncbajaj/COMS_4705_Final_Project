@@ -7,8 +7,13 @@
 #      untuned FLAN-T5-base control (label control-untuned)
 #   4. event-level diversity: K samples per rare condition tuple per model,
 #      compared with K real training narratives and with retrieval
-#   5. one comparison table (mean ± sd over training and sampling seeds,
+#   5. decision-point probes (stop after Vehicle 0, weather given surface)
+#      on dev reports for each trained model
+#   6. one comparison table (mean ± sd over training and sampling seeds,
 #      plus bootstrap CIs on the rare slice)
+#   7. only with RUN_TEST=1: the same evaluation once on the test split, for
+#      the final report. Run this last, after every model choice has been made
+#      on dev; it writes comparison_test.md
 #
 # Usage, from the repository root:
 #   bash scripts/gpu_run.sh
@@ -19,7 +24,7 @@
 # exists), so after a crash or disconnect the script can simply be started
 # again. Training saves its full state at every evaluation and a rerun
 # continues an unfinished training run from its last evaluation.
-# The test split is never read.
+# The test split is read only by stage 7, and only with RUN_TEST=1.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -43,6 +48,8 @@ REQUIRE_CUDA=${REQUIRE_CUDA:-1}
 DEV_LIMIT=${DEV_LIMIT:-0}     # dev records scored during training; 0 = all
 EVAL_LIMIT=${EVAL_LIMIT:-0}   # dev records generated in evaluation; 0 = all
 DIVERSITY_LIMIT=${DIVERSITY_LIMIT:-0}  # rare tuples in the diversity stage; 0 = all 156
+PROBE_PER_GROUP=${PROBE_PER_GROUP:-200}  # dev reports per rarity group in each probe; 0 = all
+RUN_TEST=${RUN_TEST:-0}       # 1: also run the one final test-split evaluation (stage 7)
 
 log() { printf '\n== %s  %s\n' "$(date '+%H:%M:%S')" "$*"; }
 
@@ -106,9 +113,9 @@ for SEED in $TRAIN_SEEDS; do
     done
 done
 
-evaluate() {  # label, model, extra args...
+evaluate() {  # label, model, extra args...; EVAL_DIR picks the output folder
     local label=$1 model=$2; shift 2
-    local dir="$OUT/eval/$label"
+    local dir="${EVAL_DIR:-$OUT/eval}/$label"
     if [ -f "$dir/summary.json" ]; then log "eval $label: done, skipping"; return; fi
     log "eval $label"
     "$PY" -m rarecrash.evaluate --data data/processed --model "$model" --out "$dir" \
@@ -145,7 +152,43 @@ for SEED in $TRAIN_SEEDS; do
     done
 done
 
+mkdir -p "$OUT/probe"
+for SEED in $TRAIN_SEEDS; do
+    for MODE in uniform frequency-aware; do
+        DIR="$OUT/probe/$MODE-s$SEED"
+        if [ -f "$DIR/summary.json" ]; then log "probe $MODE seed $SEED: done, skipping"; continue; fi
+        log "probe $MODE seed $SEED"
+        "$PY" -m rarecrash.probe --data data/processed --model "$OUT/train-$MODE-s$SEED/model" \
+            --out "$DIR" --per-group "$PROBE_PER_GROUP" --seed "$SEED" \
+            ${SC_FLAG[@]+"${SC_FLAG[@]}"} \
+            > "$DIR.log" 2>&1 || { tail -20 "$DIR.log"; exit 1; }
+    done
+done
+
 log "comparison"
 "$PY" -m rarecrash.compare --bootstrap 1000 --runs "${RUNS[@]}" --out "$OUT/comparison.md"
 "$PY" -m rarecrash.compare --diversity --runs "${DRUNS[@]}" | tee -a "$OUT/comparison.md"
-log "done: results in $OUT (comparison.md, train-*/run.json, eval/*/summary.json)"
+
+if [ "$RUN_TEST" = 1 ]; then
+    # The one final evaluation on the test split: same models and decoding as dev.
+    log "test split (final evaluation)"
+    EVAL_DIR="$OUT/eval-test"
+    mkdir -p "$EVAL_DIR"
+    TRUNS=()
+    for SEED in $TRAIN_SEEDS; do
+        for MODE in uniform frequency-aware; do
+            MODEL_DIR="$OUT/train-$MODE-s$SEED/model"
+            evaluate "$MODE-s$SEED-greedy" "$MODEL_DIR" --split test --decoding greedy
+            TRUNS+=("$MODE-greedy=$EVAL_DIR/$MODE-s$SEED-greedy")
+            for S in $SAMPLE_SEEDS; do
+                evaluate "$MODE-s$SEED-sample-s$S" "$MODEL_DIR" --split test --decoding sample --seed "$S"
+                TRUNS+=("$MODE-sample=$EVAL_DIR/$MODE-s$SEED-sample-s$S")
+            done
+        done
+    done
+    evaluate control-untuned "$MODEL" --revision "$REVISION" --split test --decoding greedy
+    TRUNS+=("control-untuned=$EVAL_DIR/control-untuned")
+    unset EVAL_DIR
+    "$PY" -m rarecrash.compare --bootstrap 1000 --runs "${TRUNS[@]}" --out "$OUT/comparison_test.md"
+fi
+log "done: results in $OUT (comparison.md, train-*/run.json, eval/*/summary.json, probe/*/summary.json)"

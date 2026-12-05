@@ -1,4 +1,4 @@
-"""Development-set evaluation of a trained model against the retrieval baseline.
+"""Evaluation of a trained model against the retrieval baseline.
 
 Both systems are scored with the same metrics:
 
@@ -9,7 +9,10 @@ Both systems are scored with the same metrics:
   condition tuples that occur more than once in the subset;
 - copying: share of outputs identical to a training narrative.
 
-Only the development split is read. The test split stays unopened.
+By default only the development split is read. `--split test` scores the
+test split instead; it is meant to be run once, at the end, on models that
+were already chosen with development data (scripts/gpu_run.sh runs it only
+with RUN_TEST=1).
 
     python -m rarecrash.evaluate --data data/processed --model runs/pilot-select/model --out runs/dev-eval
 
@@ -167,8 +170,10 @@ def main():
     parser.add_argument("--revision", default=None,
                         help="Hugging Face revision; pin a commit hash for an untuned baseline")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--split", choices=["dev", "test"], default="dev",
+                        help="dev (default), or test for the one final evaluation")
     parser.add_argument("--subset", choices=["all", "rare-dev"], default="all",
-                        help="generate for every dev record, or only rare-tuple records")
+                        help="generate for every record of the split, or only rare-tuple records")
     parser.add_argument("--limit", type=int, default=0, help="first N records by ID; 0 means all")
     parser.add_argument("--decoding", choices=["sample", "greedy"], default="sample")
     parser.add_argument("--top-p", type=float, default=0.9)
@@ -187,7 +192,7 @@ def main():
 
     base = Path(args.data)
     train = load_jsonl(base / "train.jsonl")
-    dev = sorted(load_jsonl(base / "dev.jsonl"), key=lambda r: r["id"])
+    dev = sorted(load_jsonl(base / f"{args.split}.jsonl"), key=lambda r: r["id"])
     train_counts = Counter(condition_key(r) for r in train)
     rare_ids = {r["id"] for r in dev if is_rare_count(train_counts[condition_key(r)])}
     if args.subset == "rare-dev":
@@ -195,7 +200,7 @@ def main():
     if args.limit:
         dev = dev[:args.limit]
     if not dev:
-        raise ValueError("No development records selected")
+        raise ValueError(f"No {args.split} records selected")
 
     train_targets = {normalize(target_text(r, args.scenario_sentence)) for r in train}
     model_outputs, runtime = generate(args, dev)
@@ -220,7 +225,9 @@ def main():
 
     run_info = Path(args.model).parent / "run.json" if Path(args.model).is_dir() else None
     summary = {
-        "status": "development evaluation; test split not read",
+        "status": ("development evaluation; test split not read" if args.split == "dev"
+                   else "final test evaluation"),
+        "split": args.split,
         "model": str(args.model),
         "training_run": json.loads(run_info.read_text()) if run_info and run_info.exists() else None,
         "subset": args.subset, "limit": args.limit, "seed": args.seed,

@@ -99,10 +99,10 @@ def per_record_scores(paths, system):
     return {i: [sum(v[j] for v in vs) / len(vs) for j in (0, 1)] for i, vs in acc.items()}
 
 
-def bootstrap_table(label_paths, n_boot, seed=4705):
+def bootstrap_table(label_paths, n_boot, seed=4705, split="development"):
     """label_paths: {label: (system, [run dirs])}."""
-    lines = [f"### Rare-tuple development records: mean and 95% bootstrap CI ({n_boot} resamples of "
-             "dev records)", "", "| system | records | adherence | ROUGE-L |", "|---|---|---|---|"]
+    lines = [f"### Rare-tuple {split} records: mean and 95% bootstrap CI ({n_boot} resamples of "
+             f"{split} records)", "", "| system | records | adherence | ROUGE-L |", "|---|---|---|---|"]
     for label, (system, paths) in label_paths.items():
         scores = [v for _, v in sorted(per_record_scores(paths, system).items())]
         if not scores:
@@ -167,25 +167,26 @@ def main():
     scope = None
     for label, path in args.runs:
         summary = json.loads((path / "summary.json").read_text())
-        run_scope = (summary["subset"], summary["limit"])
+        run_scope = (summary.get("split", "dev"), summary["subset"], summary["limit"])
         if scope is None:
             scope = run_scope
         elif run_scope != scope:
-            parser.error(f"{path} scored subset/limit {run_scope}, but the first run "
-                         f"scored {scope}; compare runs on the same dev records only")
+            parser.error(f"{path} scored split/subset/limit {run_scope}, but the first run "
+                         f"scored {scope}; compare runs on the same records only")
         if not groups:
             groups["retrieval"].append(summary["results"]["retrieval"])
             label_paths["retrieval"] = ("retrieval", [path])
         groups[label].append(summary["results"]["model"])
         label_paths.setdefault(label, ("model", []))[1].append(path)
 
+    split = "test" if scope[0] == "test" else "development"
     text = "\n\n".join(f"### {title}\n\n{table(groups, subset)}" for subset, title in
-                       (("all", "All development records"),
-                        ("rare_5_to_20", "Rare-tuple development records (5-20 training examples)")))
+                       (("all", f"All {split} records"),
+                        ("rare_5_to_20", f"Rare-tuple {split} records (5-20 training examples)")))
     if args.bootstrap > 0:
-        text += "\n\n" + bootstrap_table(label_paths, args.bootstrap)
+        text += "\n\n" + bootstrap_table(label_paths, args.bootstrap, split=split)
     text += ("\n\nMean ± standard deviation across runs with the same label (sampling seeds). "
-             "Development data only.\n")
+             f"{split.capitalize()} data only.\n")
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(text, encoding="utf-8")
