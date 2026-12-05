@@ -27,7 +27,6 @@
 # The test split is read only by stage 7, and only with RUN_TEST=1.
 
 set -euo pipefail
-export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 cd "$(dirname "$0")/.."
 
 PYTHON=${PYTHON:-python3}
