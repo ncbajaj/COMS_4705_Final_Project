@@ -202,6 +202,10 @@ def main():
     parser.add_argument("--save-model", action="store_true")
     parser.add_argument("--scenario-sentence", action="store_true",
                         help="add the collision-type scenario sentence to targets (see scenario.py)")
+    parser.add_argument("--grad-accum", type=int, default=1,
+                        help="split each batch into this many micro-batches to save GPU memory; "
+                             "the update equals the full-batch one (loss averaged over all "
+                             "target tokens of the batch)")
     parser.add_argument("--bf16", action="store_true",
                         help="bfloat16 autocast on CUDA (Ampere or newer); weights stay fp32")
     parser.add_argument("--resume", action="store_true",
@@ -212,6 +216,8 @@ def main():
     args = parser.parse_args()
     if args.steps < 1 or args.batch_size < 1 or args.eval_batch_size < 1:
         parser.error("steps, batch-size and eval-batch-size must be positive")
+    if args.grad_accum < 1 or args.grad_accum > args.batch_size:
+        parser.error("grad-accum must be between 1 and batch-size")
     if args.sampling_alpha < 0:
         parser.error("sampling-alpha must be nonnegative")
     if args.dev_limit < 0 or args.eval_every < 0 or args.patience < 0 or args.min_delta < 0:
@@ -336,13 +342,29 @@ def main():
             rows = rng.choices(train, weights=weights, k=args.batch_size)
         else:
             rows = rng.choices(train, k=args.batch_size)
-        inputs, labels = batch_tensors(rows)
         optimizer.zero_grad(set_to_none=True)
-        with autocast():
-            loss = model(**inputs, labels=labels).loss
-        loss.backward()
+        if args.grad_accum == 1:
+            inputs, labels = batch_tensors(rows)
+            with autocast():
+                loss = model(**inputs, labels=labels).loss
+            loss.backward()
+            last_loss = float(loss.detach().cpu())
+        else:
+            # Same update as the full batch: each micro-batch's summed token loss
+            # is divided by the token count of the whole batch.
+            size = -(-len(rows) // args.grad_accum)
+            parts = [batch_tensors(rows[i:i + size]) for i in range(0, len(rows), size)]
+            total_tokens = sum(int((labels != -100).sum()) for _, labels in parts)
+            last_loss = 0.0
+            for inputs, labels in parts:
+                with autocast():
+                    logits = model(**inputs, labels=labels).logits
+                part = F.cross_entropy(logits.float().transpose(1, 2), labels,
+                                       ignore_index=-100, reduction="sum") / total_tokens
+                part.backward()
+                last_loss += float(part.detach().cpu())
+                del logits, part
         optimizer.step()
-        last_loss = float(loss.detach().cpu())
         if first_loss is None:
             first_loss = last_loss
         steps_run = step + 1
@@ -403,7 +425,7 @@ def main():
         "sampling_alpha": args.sampling_alpha, "sampling": sampling,
         "steps": args.steps, "steps_run": steps_run, "stopped_early": stopped_early,
         "resumed_from_step": resumed_from,
-        "batch_size": args.batch_size, "lr": args.lr,
+        "batch_size": args.batch_size, "grad_accum": args.grad_accum, "lr": args.lr,
         "training_records_used": len(train),
         "dev_records_used": {k: len(v) for k, v in subsets.items()},
         "device": device, "bf16": args.bf16, "git": git_state(),

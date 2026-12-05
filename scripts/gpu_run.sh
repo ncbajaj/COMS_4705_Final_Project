@@ -27,6 +27,7 @@
 # The test split is read only by stage 7, and only with RUN_TEST=1.
 
 set -euo pipefail
+export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
 cd "$(dirname "$0")/.."
 
 PYTHON=${PYTHON:-python3}
@@ -36,6 +37,8 @@ MODEL=${MODEL:-google/flan-t5-base}
 REVISION=${REVISION:-7bcac572ce56db69c1ea7c8af255c5d7c9672fc2}  # flan-t5-base, resolved 2026-11-23
 STEPS=${STEPS:-3000}          # about 5 epochs of the 9,625 training records at batch 16
 BATCH=${BATCH:-16}
+GRAD_ACCUM=${GRAD_ACCUM:-1}   # 2 or 4 on 8 GB GPUs: same updates as BATCH, less memory
+EVAL_BATCH=${EVAL_BATCH:-32}  # batch size for dev loss and generation; lower it on small GPUs
 LR=${LR:-3e-4}
 EVAL_EVERY=${EVAL_EVERY:-250}
 TRAIN_SEEDS=${TRAIN_SEEDS:-"4705 4706 4707"}  # one training run per mode per seed
@@ -106,8 +109,9 @@ for SEED in $TRAIN_SEEDS; do
         "$PY" -m rarecrash.train --data data/processed --out "$DIR" \
             --model "$MODEL" --revision "$REVISION" --mode "$MODE" \
             ${EXTRA[@]+"${EXTRA[@]}"} \
-            --limit 0 --steps "$STEPS" --batch-size "$BATCH" --lr "$LR" --seed "$SEED" \
-            --eval-every "$EVAL_EVERY" --dev-limit "$DEV_LIMIT" --eval-batch-size 32 --select-on dev \
+            --limit 0 --steps "$STEPS" --batch-size "$BATCH" --grad-accum "$GRAD_ACCUM" \
+            --lr "$LR" --seed "$SEED" \
+            --eval-every "$EVAL_EVERY" --dev-limit "$DEV_LIMIT" --eval-batch-size "$EVAL_BATCH" --select-on dev \
             --save-model --resume ${BF16_FLAG[@]+"${BF16_FLAG[@]}"} ${SC_FLAG[@]+"${SC_FLAG[@]}"} \
             2>&1 | tee -a "$DIR.log"
     done
@@ -119,7 +123,7 @@ evaluate() {  # label, model, extra args...; EVAL_DIR picks the output folder
     if [ -f "$dir/summary.json" ]; then log "eval $label: done, skipping"; return; fi
     log "eval $label"
     "$PY" -m rarecrash.evaluate --data data/processed --model "$model" --out "$dir" \
-        --batch-size 32 --limit "$EVAL_LIMIT" ${SC_FLAG[@]+"${SC_FLAG[@]}"} "$@" > "$dir.log" 2>&1 || { tail -20 "$dir.log"; exit 1; }
+        --batch-size "$EVAL_BATCH" --limit "$EVAL_LIMIT" ${SC_FLAG[@]+"${SC_FLAG[@]}"} "$@" > "$dir.log" 2>&1 || { tail -20 "$dir.log"; exit 1; }
 }
 
 mkdir -p "$OUT/eval" "$OUT/diversity"
