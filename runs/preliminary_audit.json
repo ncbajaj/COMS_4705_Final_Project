@@ -1,0 +1,37 @@
+{
+  "train": 9625,
+  "dev": 1219,
+  "test_count_unopened": 1199,
+  "schema_values": {
+    "surface": [
+      "dry",
+      "ice",
+      "snow/slush",
+      "wet"
+    ],
+    "lighting": [
+      "dark",
+      "dark_lighted",
+      "dawn",
+      "daylight",
+      "dusk"
+    ],
+    "vehicles": [
+      "1",
+      "2",
+      "3+"
+    ],
+    "primary_cause_categories": 36
+  },
+  "train_condition_combinations": 640,
+  "rare_train_combinations_5_to_20": 156,
+  "rare_train_examples_5_to_20": 1585,
+  "dev_examples_matching_rare_train_combinations": 196,
+  "train_exact_target_duplicate_rows": 0,
+  "train_original_release_splits": {
+    "train": 1334,
+    "val": 4166,
+    "test": 4125
+  },
+  "warning": "Collision type is metadata; most source narratives do not explicitly state its label."
+}

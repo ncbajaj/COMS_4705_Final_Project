@@ -1,0 +1,102 @@
+generated 32/780
+generated 64/780
+generated 96/780
+generated 128/780
+generated 160/780
+generated 192/780
+generated 224/780
+generated 256/780
+generated 288/780
+generated 320/780
+generated 352/780
+generated 384/780
+generated 416/780
+generated 448/780
+generated 480/780
+generated 512/780
+generated 544/780
+generated 576/780
+generated 608/780
+generated 640/780
+generated 672/780
+generated 704/780
+generated 736/780
+generated 768/780
+generated 780/780
+{
+  "model": {
+    "tuples": 156,
+    "samples_per_tuple": 5,
+    "samples": 780,
+    "event_parse_rate": 1.0,
+    "mean_distinct_signatures_per_tuple": 4.75,
+    "tuples_with_multiple_signatures": 1.0,
+    "valid_sample_rate": 0.9756410256410256,
+    "mean_distinct_valid_signatures_per_tuple": 4.634615384615385,
+    "mean_distinct_texts_per_tuple": 4.987179487179487,
+    "field_variation": {
+      "weather": 0.391025641025641,
+      "road_layout": 0.9871794871794872,
+      "traffic_control": 0.8076923076923077,
+      "work_zone": 0.08333333333333333,
+      "secondary_cause": 0.967948717948718,
+      "heading_relation": 0.4166666666666667,
+      "maneuvers": 0.038461538461538464
+    },
+    "all_fields_adherence": 1.0,
+    "vehicle_count_consistency": 0.9756410256410256,
+    "copied_from_train_rate": 0.0,
+    "novel_signature_given_conditions_rate": 0.8576923076923076,
+    "novel_signature_anywhere_rate": 0.13205128205128205
+  },
+  "reference": {
+    "tuples": 156,
+    "samples_per_tuple": 5,
+    "samples": 780,
+    "event_parse_rate": 1.0,
+    "mean_distinct_signatures_per_tuple": 4.833333333333333,
+    "tuples_with_multiple_signatures": 1.0,
+    "valid_sample_rate": 1.0,
+    "mean_distinct_valid_signatures_per_tuple": 4.833333333333333,
+    "mean_distinct_texts_per_tuple": 5.0,
+    "field_variation": {
+      "weather": 0.5384615384615384,
+      "road_layout": 0.9551282051282052,
+      "traffic_control": 0.8269230769230769,
+      "work_zone": 0.07692307692307693,
+      "secondary_cause": 0.9871794871794872,
+      "heading_relation": 0.5384615384615384,
+      "maneuvers": 0.057692307692307696
+    },
+    "all_fields_adherence": 1.0,
+    "vehicle_count_consistency": 1.0,
+    "copied_from_train_rate": 1.0,
+    "novel_signature_given_conditions_rate": 0.0,
+    "novel_signature_anywhere_rate": 0.0
+  },
+  "retrieval": {
+    "tuples": 156,
+    "samples_per_tuple": 5,
+    "samples": 780,
+    "event_parse_rate": 1.0,
+    "mean_distinct_signatures_per_tuple": 1.0,
+    "tuples_with_multiple_signatures": 0.0,
+    "valid_sample_rate": 1.0,
+    "mean_distinct_valid_signatures_per_tuple": 1.0,
+    "mean_distinct_texts_per_tuple": 1.0,
+    "field_variation": {
+      "weather": 0.0,
+      "road_layout": 0.0,
+      "traffic_control": 0.0,
+      "work_zone": 0.0,
+      "secondary_cause": 0.0,
+      "heading_relation": 0.0,
+      "maneuvers": 0.0
+    },
+    "all_fields_adherence": 1.0,
+    "vehicle_count_consistency": 1.0,
+    "copied_from_train_rate": 1.0,
+    "novel_signature_given_conditions_rate": 0.0,
+    "novel_signature_anywhere_rate": 0.0
+  }
+}

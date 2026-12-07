@@ -1,0 +1,101 @@
+{
+  "best_step": 2000,
+  "dev_history": [
+    {
+      "step": 250,
+      "train_loss": 0.15175003558397293,
+      "dev_loss": 0.1379641571782768,
+      "rare-dev_loss": 0.1425540131725827,
+      "best": true,
+      "elapsed_seconds": 219.9
+    },
+    {
+      "step": 500,
+      "train_loss": 0.18861090764403343,
+      "dev_loss": 0.1311635553341747,
+      "rare-dev_loss": 0.13418182696462894,
+      "best": true,
+      "elapsed_seconds": 449.4
+    },
+    {
+      "step": 750,
+      "train_loss": 0.14490076899528503,
+      "dev_loss": 0.12918661308640628,
+      "rare-dev_loss": 0.13207534561884038,
+      "best": true,
+      "elapsed_seconds": 685.3
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.11179931834340096,
+      "dev_loss": 0.12859482419317234,
+      "rare-dev_loss": 0.13274244226667345,
+      "best": true,
+      "elapsed_seconds": 912.3
+    },
+    {
+      "step": 1250,
+      "train_loss": 0.122208371758461,
+      "dev_loss": 0.12678243124504573,
+      "rare-dev_loss": 0.13018397726498696,
+      "best": true,
+      "elapsed_seconds": 1144.2
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.14576930925250053,
+      "dev_loss": 0.12711368020474179,
+      "rare-dev_loss": 0.13109653781415248,
+      "best": false,
+      "elapsed_seconds": 1374.5
+    },
+    {
+      "step": 1750,
+      "train_loss": 0.10500489175319672,
+      "dev_loss": 0.12666144487589379,
+      "rare-dev_loss": 0.13161451038809455,
+      "best": true,
+      "elapsed_seconds": 1598.4
+    },
+    {
+      "step": 2000,
+      "train_loss": 0.10923730954527855,
+      "dev_loss": 0.12545180194526054,
+      "rare-dev_loss": 0.12962045068187372,
+      "best": true,
+      "elapsed_seconds": 1830.9
+    },
+    {
+      "step": 2250,
+      "train_loss": 0.1307949759066105,
+      "dev_loss": 0.126521556044549,
+      "rare-dev_loss": 0.13169128860213927,
+      "best": false,
+      "elapsed_seconds": 2056.2
+    },
+    {
+      "step": 2500,
+      "train_loss": 0.10027622431516647,
+      "dev_loss": 0.12697354838300964,
+      "rare-dev_loss": 0.1327897592504718,
+      "best": false,
+      "elapsed_seconds": 2279.0
+    },
+    {
+      "step": 2750,
+      "train_loss": 0.11326183006167412,
+      "dev_loss": 0.12783529610664165,
+      "rare-dev_loss": 0.13573554697997717,
+      "best": false,
+      "elapsed_seconds": 2509.3
+    },
+    {
+      "step": 3000,
+      "train_loss": 0.20792920887470245,
+      "dev_loss": 0.12673746573206243,
+      "rare-dev_loss": 0.1311440390857811,
+      "best": false,
+      "elapsed_seconds": 2736.3
+    }
+  ]
+}

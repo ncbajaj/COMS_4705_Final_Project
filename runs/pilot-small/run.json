@@ -1,0 +1,36 @@
+{
+  "status": "pilot, not final evaluation",
+  "model": "google/flan-t5-small",
+  "requested_revision": "main",
+  "resolved_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "mode": "uniform",
+  "seed": 4705,
+  "steps": 10,
+  "batch_size": 2,
+  "training_records_used": 64,
+  "dev_records_used": 16,
+  "device": "mps",
+  "torch": "2.9.0",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.69612717628479,
+  "last_train_loss": 1.363189697265625,
+  "mean_teacher_forced_dev_loss": 1.2714473865926266,
+  "generation_examples": [
+    {
+      "id": "100005",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness, Lighted Road; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness, Lighted Road lighting conditions and dark conditions. The road surface was Dry with Darkness, Lighted Road lighting conditions and dark conditions. The road surface was Dry with Darkness, Lighted Road lighting conditions and dark conditions. The road surface was Dry with Darkness, Lighted Road lighting conditions and dark conditions. The road surface was Dry with Darkness, Lighted Road lighting conditions and dark conditions. The"
+    },
+    {
+      "id": "100466",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Daylight; vehicles = 2; primary cause = Failing To Yield Right-of-Way.",
+      "generated": "The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with Daylight lighting conditions and Daylight conditions. The road surface was Dry with"
+    },
+    {
+      "id": "100607",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions. The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions. The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions. The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions. The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions. The road surface was Dry with Darkness lighting conditions and Darkness lighting conditions."
+    }
+  ],
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}

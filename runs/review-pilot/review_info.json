@@ -1,0 +1,11 @@
+{
+  "predictions": "runs/dev-eval-pilot/predictions.jsonl",
+  "items": 40,
+  "requested": 40,
+  "seed": 4705,
+  "rare_only": true,
+  "reviewers": [
+    "neil",
+    "ziqi"
+  ]
+}

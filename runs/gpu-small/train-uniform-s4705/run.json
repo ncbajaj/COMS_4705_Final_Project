@@ -1,0 +1,163 @@
+{
+  "status": "training run",
+  "model": "google/flan-t5-small",
+  "requested_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "resolved_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "mode": "uniform",
+  "seed": 4705,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.0,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.16467532467532467
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 565.7,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.476773500442505,
+  "last_train_loss": 0.1186140850186348,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 2750
+  },
+  "mean_teacher_forced_dev_loss": 0.12466241068789663,
+  "mean_teacher_forced_rare_dev_loss": 0.12821261535341644,
+  "dev_history": [
+    {
+      "step": 250,
+      "train_loss": 0.1396602988243103,
+      "dev_loss": 0.15216683633350464,
+      "rare-dev_loss": 0.16573411260484433,
+      "best": true,
+      "elapsed_seconds": 55.3
+    },
+    {
+      "step": 500,
+      "train_loss": 0.15391263365745544,
+      "dev_loss": 0.13786666079976698,
+      "rare-dev_loss": 0.14559149344888878,
+      "best": true,
+      "elapsed_seconds": 103.7
+    },
+    {
+      "step": 750,
+      "train_loss": 0.14224252104759216,
+      "dev_loss": 0.1322127232134,
+      "rare-dev_loss": 0.1386368734838099,
+      "best": true,
+      "elapsed_seconds": 152.0
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.14314447343349457,
+      "dev_loss": 0.1312254716789654,
+      "rare-dev_loss": 0.13725067986821643,
+      "best": true,
+      "elapsed_seconds": 198.6
+    },
+    {
+      "step": 1250,
+      "train_loss": 0.0978522002696991,
+      "dev_loss": 0.1280942593591931,
+      "rare-dev_loss": 0.1334176051943582,
+      "best": true,
+      "elapsed_seconds": 242.6
+    },
+    {
+      "step": 1500,
+      "train_loss": 0.09720639139413834,
+      "dev_loss": 0.127601292736101,
+      "rare-dev_loss": 0.13265377672731268,
+      "best": true,
+      "elapsed_seconds": 286.7
+    },
+    {
+      "step": 1750,
+      "train_loss": 0.21502992510795593,
+      "dev_loss": 0.12686766977127797,
+      "rare-dev_loss": 0.13084120949616238,
+      "best": true,
+      "elapsed_seconds": 331.2
+    },
+    {
+      "step": 2000,
+      "train_loss": 0.15407301485538483,
+      "dev_loss": 0.12635304869272554,
+      "rare-dev_loss": 0.12952808418064093,
+      "best": true,
+      "elapsed_seconds": 374.7
+    },
+    {
+      "step": 2250,
+      "train_loss": 0.12864433228969574,
+      "dev_loss": 0.12613592466142357,
+      "rare-dev_loss": 0.1297136536628312,
+      "best": true,
+      "elapsed_seconds": 421.5
+    },
+    {
+      "step": 2500,
+      "train_loss": 0.10851620137691498,
+      "dev_loss": 0.1258314612815867,
+      "rare-dev_loss": 0.12891599642378943,
+      "best": true,
+      "elapsed_seconds": 469.5
+    },
+    {
+      "step": 2750,
+      "train_loss": 0.1329968422651291,
+      "dev_loss": 0.12466241068789663,
+      "rare-dev_loss": 0.12821261535341644,
+      "best": true,
+      "elapsed_seconds": 516.3
+    },
+    {
+      "step": 3000,
+      "train_loss": 0.1186140850186348,
+      "dev_loss": 0.12491968949802885,
+      "rare-dev_loss": 0.12790546018858345,
+      "best": false,
+      "elapsed_seconds": 562.3
+    }
+  ],
+  "generation_examples": [
+    {
+      "id": "100005",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness, Lighted Road; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness, Lighted Road lighting conditions and Clear weather at the time of the crash. The crash occurred on a Divided - w/median barrier Two-way with Traffic Signal in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing to Reduce Speed to Avoid Crash, with secondary contributing cause (Not App"
+    },
+    {
+      "id": "100466",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Daylight; vehicles = 2; primary cause = Failing To Yield Right-of-Way.",
+      "generated": "The road surface was Dry with Daylight lighting conditions and Clear weather at the time of the crash. The crash occurred on a Not Divided Two-way with Stop Sign in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing To Yield Right-of-Way, with secondary contributing cause (Not Applicable).Vehicle 0,"
+    },
+    {
+      "id": "100607",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness lighting conditions and Clear weather at the time of the crash. The crash occurred on a Divided - w/median barrier Two-way with Traffic Signal in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing to Reduce Speed to Avoid Crash, with secondary contributing cause (Not Applicable).Ve"
+    }
+  ],
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}

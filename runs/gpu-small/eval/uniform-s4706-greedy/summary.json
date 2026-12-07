@@ -1,0 +1,155 @@
+{
+  "status": "development evaluation; test split not read",
+  "split": "dev",
+  "model": "runs/gpu-small/train-uniform-s4706/model",
+  "training_run": {
+    "status": "training run",
+    "model": "google/flan-t5-small",
+    "requested_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "resolved_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "mode": "uniform",
+    "seed": 4706,
+    "scenario_sentence": false,
+    "sampling_alpha": 0.5,
+    "sampling": {
+      "alpha": 0.0,
+      "rare_mass_uniform": 0.16467532467532467,
+      "rare_mass_effective": 0.16467532467532467
+    },
+    "steps": 3000,
+    "steps_run": 3000,
+    "stopped_early": false,
+    "resumed_from_step": null,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "lr": 0.0003,
+    "training_records_used": 9625,
+    "dev_records_used": {
+      "dev": 1219,
+      "rare-dev": 196
+    },
+    "device": "cuda",
+    "bf16": true,
+    "git": {
+      "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+      "dirty": false
+    },
+    "elapsed_seconds": 550.8,
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1",
+    "first_train_loss": 3.465867042541504,
+    "last_train_loss": 0.1507919281721115,
+    "selection": {
+      "select_on": "dev",
+      "eval_every": 250,
+      "patience": 0,
+      "min_delta": 0.0,
+      "best_step": 3000
+    },
+    "mean_teacher_forced_dev_loss": 0.1250308658209514,
+    "mean_teacher_forced_rare_dev_loss": 0.12898428072886808,
+    "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+  },
+  "subset": "all",
+  "limit": 0,
+  "seed": 4705,
+  "scenario_sentence": false,
+  "requested_revision": null,
+  "resolved_revision": null,
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "generation": {
+    "max_new_tokens": 192,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "results": {
+    "model": {
+      "all": {
+        "dev_examples": 1219,
+        "output_coverage": 1.0,
+        "all_fields_adherence": 1.0,
+        "field_adherence": {
+          "surface": 1.0,
+          "lighting": 1.0,
+          "vehicles": 1.0,
+          "primary_cause": 1.0
+        },
+        "mean_rouge_l_f1": 0.8902708772634236,
+        "distinct_outputs": 280,
+        "distinct_1": 0.0011478050745066452,
+        "distinct_2": 0.002253639322960727,
+        "repeated_condition_tuples": 128,
+        "within_tuple_distinct_rate": 0.28728768444713,
+        "copied_from_train_rate": 0.081214109926169,
+        "mean_output_tokens": 122.2149302707137
+      },
+      "rare_5_to_20": {
+        "dev_examples": 196,
+        "output_coverage": 1.0,
+        "all_fields_adherence": 1.0,
+        "field_adherence": {
+          "surface": 1.0,
+          "lighting": 1.0,
+          "vehicles": 1.0,
+          "primary_cause": 1.0
+        },
+        "mean_rouge_l_f1": 0.8878315915733562,
+        "distinct_outputs": 103,
+        "distinct_1": 0.006562791091540351,
+        "distinct_2": 0.012723080864144821,
+        "repeated_condition_tuples": 55,
+        "within_tuple_distinct_rate": 0.41090909090909095,
+        "copied_from_train_rate": 0.02040816326530612,
+        "mean_output_tokens": 120.5
+      }
+    },
+    "retrieval": {
+      "all": {
+        "dev_examples": 1219,
+        "output_coverage": 0.977850697292863,
+        "all_fields_adherence": 0.977850697292863,
+        "field_adherence": {
+          "surface": 0.977850697292863,
+          "lighting": 0.977850697292863,
+          "vehicles": 0.977850697292863,
+          "primary_cause": 0.977850697292863
+        },
+        "mean_rouge_l_f1": 0.850882736518414,
+        "distinct_outputs": 253,
+        "distinct_1": 0.002834199338686821,
+        "distinct_2": 0.008305120609394838,
+        "repeated_condition_tuples": 128,
+        "within_tuple_distinct_rate": 0.28728768444713,
+        "copied_from_train_rate": 0.977850697292863,
+        "mean_output_tokens": 127.87248322147651
+      },
+      "rare_5_to_20": {
+        "dev_examples": 196,
+        "output_coverage": 1.0,
+        "all_fields_adherence": 1.0,
+        "field_adherence": {
+          "surface": 1.0,
+          "lighting": 1.0,
+          "vehicles": 1.0,
+          "primary_cause": 1.0
+        },
+        "mean_rouge_l_f1": 0.8575621964417948,
+        "distinct_outputs": 103,
+        "distinct_1": 0.01390908019331264,
+        "distinct_2": 0.0371411601663037,
+        "repeated_condition_tuples": 55,
+        "within_tuple_distinct_rate": 0.41090909090909095,
+        "copied_from_train_rate": 1.0,
+        "mean_output_tokens": 129.85204081632654
+      }
+    }
+  },
+  "notes": [
+    "Adherence parses the output text with the extraction patterns; a missing output counts as non-adherent.",
+    "Primary cause matching ignores spacing and case, because some source cause names contain spacing typos.",
+    "Retrieval reuses one training narrative per condition tuple, so its within-tuple distinct rate is low by construction.",
+    "ROUGE-L rewards closeness to one reference narrative, not plausibility."
+  ]
+}

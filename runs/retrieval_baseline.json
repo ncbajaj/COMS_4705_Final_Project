@@ -1,0 +1,20 @@
+{
+  "all": {
+    "dev_examples": 1219,
+    "exact_condition_retrieval_coverage": 0.977850697292863,
+    "exact_matches": 1192,
+    "distinct_retrieved_texts": 253,
+    "distinct_condition_tuples_with_exact_match": 253,
+    "condition_adherence_of_exact_matches": 1.0,
+    "note": "Adherence here follows from the source metadata, not an independent text parser."
+  },
+  "rare_5_to_20": {
+    "dev_examples": 196,
+    "exact_condition_retrieval_coverage": 1.0,
+    "exact_matches": 196,
+    "distinct_retrieved_texts": 103,
+    "distinct_condition_tuples_with_exact_match": 103,
+    "condition_adherence_of_exact_matches": 1.0,
+    "note": "Adherence here follows from the source metadata, not an independent text parser."
+  }
+}

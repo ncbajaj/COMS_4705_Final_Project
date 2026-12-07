@@ -1,0 +1,183 @@
+{
+  "status": "train statistics; dev used only for the round trip and calibration; test not read",
+  "labels_in_train": 16,
+  "labels_without_phrase": [],
+  "collision_type_by_heading_relation_train": {
+    "FRONT TO REAR": {
+      "n": 2399,
+      "single": 0,
+      "same": 2327,
+      "opposite": 8,
+      "crossing": 4,
+      "angled": 6,
+      "none": 22,
+      "unknown": 32
+    },
+    "TURNING": {
+      "n": 2007,
+      "single": 0,
+      "same": 371,
+      "opposite": 476,
+      "crossing": 615,
+      "angled": 529,
+      "none": 5,
+      "unknown": 11
+    },
+    "COLLISION WITH OBJECTS": {
+      "n": 1305,
+      "single": 1229,
+      "same": 43,
+      "opposite": 19,
+      "crossing": 7,
+      "angled": 2,
+      "none": 2,
+      "unknown": 3
+    },
+    "ANGLE IMPACTS": {
+      "n": 1253,
+      "single": 0,
+      "same": 13,
+      "opposite": 22,
+      "crossing": 1127,
+      "angled": 74,
+      "none": 5,
+      "unknown": 12
+    },
+    "SIDESWIPE SAME DIRECTION": {
+      "n": 769,
+      "single": 0,
+      "same": 714,
+      "opposite": 4,
+      "crossing": 2,
+      "angled": 5,
+      "none": 8,
+      "unknown": 36
+    },
+    "PARKED MOTO VEHICLE": {
+      "n": 448,
+      "single": 0,
+      "same": 235,
+      "opposite": 73,
+      "crossing": 39,
+      "angled": 18,
+      "none": 10,
+      "unknown": 73
+    },
+    "PEDESTRIAN COLLISIONS": {
+      "n": 292,
+      "single": 286,
+      "same": 0,
+      "opposite": 0,
+      "crossing": 3,
+      "angled": 1,
+      "none": 0,
+      "unknown": 2
+    },
+    "ANIMAL COLLISIONS": {
+      "n": 291,
+      "single": 290,
+      "same": 1,
+      "opposite": 0,
+      "crossing": 0,
+      "angled": 0,
+      "none": 0,
+      "unknown": 0
+    },
+    "PEDALCYCLIST COLLISIONS": {
+      "n": 204,
+      "single": 203,
+      "same": 1,
+      "opposite": 0,
+      "crossing": 0,
+      "angled": 0,
+      "none": 0,
+      "unknown": 0
+    },
+    "OVERTURNED": {
+      "n": 201,
+      "single": 194,
+      "same": 0,
+      "opposite": 2,
+      "crossing": 5,
+      "angled": 0,
+      "none": 0,
+      "unknown": 0
+    },
+    "FRONT TO FRONT": {
+      "n": 181,
+      "single": 0,
+      "same": 3,
+      "opposite": 167,
+      "crossing": 0,
+      "angled": 7,
+      "none": 1,
+      "unknown": 3
+    },
+    "OTHERS": {
+      "n": 80,
+      "single": 67,
+      "same": 6,
+      "opposite": 1,
+      "crossing": 3,
+      "angled": 0,
+      "none": 1,
+      "unknown": 2
+    },
+    "SIDESWIPE OPPOSITE DIRECTION": {
+      "n": 78,
+      "single": 0,
+      "same": 4,
+      "opposite": 67,
+      "crossing": 2,
+      "angled": 1,
+      "none": 1,
+      "unknown": 3
+    },
+    "REAR TO FRONT": {
+      "n": 68,
+      "single": 0,
+      "same": 0,
+      "opposite": 60,
+      "crossing": 0,
+      "angled": 1,
+      "none": 0,
+      "unknown": 7
+    },
+    "REAR TO SIDE": {
+      "n": 44,
+      "single": 0,
+      "same": 0,
+      "opposite": 0,
+      "crossing": 40,
+      "angled": 3,
+      "none": 0,
+      "unknown": 1
+    },
+    "REAR TO REAR": {
+      "n": 5,
+      "single": 0,
+      "same": 0,
+      "opposite": 5,
+      "crossing": 0,
+      "angled": 0,
+      "none": 0,
+      "unknown": 0
+    }
+  },
+  "rare_tuples": 156,
+  "rare_tuple_mean_distinct_collision_types": 3.1923076923076925,
+  "rare_tuple_share_with_multiple_collision_types": 0.8910256410256411,
+  "rare_tuple_mean_distinct_families": 2.6923076923076925,
+  "rare_tuple_mean_distinct_heading_relations": 2.371794871794872,
+  "sentence_round_trip_rate": {
+    "train": 1.0,
+    "dev": 1.0
+  },
+  "prior_min_share": 0.02,
+  "dev_consistency_true_label": 0.9803117309269893,
+  "dev_consistency_random_train_label": 0.5077932731747334,
+  "notes": [
+    "Heading relation is for the first two vehicles; 'none' means no vehicle sentences (5+ vehicles or missing) and 'unknown' an Unknown heading; neither is judged.",
+    "Consistency with a random training label shows how much the check can discriminate."
+  ]
+}

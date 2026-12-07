@@ -1,0 +1,52 @@
+{
+  "model": "runs/pilot-select/model",
+  "device": "mps",
+  "per_group": 200,
+  "seed": 4705,
+  "stop_probe": {
+    "common, 1-vehicle reports": {
+      "n": 33,
+      "answer": "stop",
+      "mean_p_stop": 0.10967699071448861,
+      "share_answered_correctly": 0.0,
+      "mean_p_stop_after_swapping_count": 0.08386766933130496
+    },
+    "common, 2-vehicle reports": {
+      "n": 167,
+      "answer": "continue",
+      "mean_p_stop": 0.039301299473304234,
+      "share_answered_correctly": 1.0,
+      "mean_p_stop_after_swapping_count": 0.05526497071151605
+    },
+    "rare, 1-vehicle reports": {
+      "n": 70,
+      "answer": "stop",
+      "mean_p_stop": 0.08343765075717653,
+      "share_answered_correctly": 0.0,
+      "mean_p_stop_after_swapping_count": 0.06245179320020335
+    },
+    "rare, 2-vehicle reports": {
+      "n": 82,
+      "answer": "continue",
+      "mean_p_stop": 0.05148619103313583,
+      "share_answered_correctly": 1.0,
+      "mean_p_stop_after_swapping_count": 0.07112945548099715
+    }
+  },
+  "weather_probe": {
+    "common": {
+      "n": 200,
+      "mean_tv_to_real_distribution": 0.05745467145411345,
+      "mean_model_shift_when_surface_swapped": 0.49325272815992915,
+      "mean_real_shift_for_same_swaps": 0.6645833512727088,
+      "share_of_real_shift_reproduced": 0.7421984424005306
+    },
+    "rare": {
+      "n": 196,
+      "mean_tv_to_real_distribution": 0.14060226731056846,
+      "mean_model_shift_when_surface_swapped": 0.47723808577139243,
+      "mean_real_shift_for_same_swaps": 0.6530597563381296,
+      "share_of_real_shift_reproduced": 0.7307724616923058
+    }
+  }
+}

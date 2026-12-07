@@ -1,0 +1,235 @@
+generated 8/1219
+generated 16/1219
+generated 24/1219
+generated 32/1219
+generated 40/1219
+generated 48/1219
+generated 56/1219
+generated 64/1219
+generated 72/1219
+generated 80/1219
+generated 88/1219
+generated 96/1219
+generated 104/1219
+generated 112/1219
+generated 120/1219
+generated 128/1219
+generated 136/1219
+generated 144/1219
+generated 152/1219
+generated 160/1219
+generated 168/1219
+generated 176/1219
+generated 184/1219
+generated 192/1219
+generated 200/1219
+generated 208/1219
+generated 216/1219
+generated 224/1219
+generated 232/1219
+generated 240/1219
+generated 248/1219
+generated 256/1219
+generated 264/1219
+generated 272/1219
+generated 280/1219
+generated 288/1219
+generated 296/1219
+generated 304/1219
+generated 312/1219
+generated 320/1219
+generated 328/1219
+generated 336/1219
+generated 344/1219
+generated 352/1219
+generated 360/1219
+generated 368/1219
+generated 376/1219
+generated 384/1219
+generated 392/1219
+generated 400/1219
+generated 408/1219
+generated 416/1219
+generated 424/1219
+generated 432/1219
+generated 440/1219
+generated 448/1219
+generated 456/1219
+generated 464/1219
+generated 472/1219
+generated 480/1219
+generated 488/1219
+generated 496/1219
+generated 504/1219
+generated 512/1219
+generated 520/1219
+generated 528/1219
+generated 536/1219
+generated 544/1219
+generated 552/1219
+generated 560/1219
+generated 568/1219
+generated 576/1219
+generated 584/1219
+generated 592/1219
+generated 600/1219
+generated 608/1219
+generated 616/1219
+generated 624/1219
+generated 632/1219
+generated 640/1219
+generated 648/1219
+generated 656/1219
+generated 664/1219
+generated 672/1219
+generated 680/1219
+generated 688/1219
+generated 696/1219
+generated 704/1219
+generated 712/1219
+generated 720/1219
+generated 728/1219
+generated 736/1219
+generated 744/1219
+generated 752/1219
+generated 760/1219
+generated 768/1219
+generated 776/1219
+generated 784/1219
+generated 792/1219
+generated 800/1219
+generated 808/1219
+generated 816/1219
+generated 824/1219
+generated 832/1219
+generated 840/1219
+generated 848/1219
+generated 856/1219
+generated 864/1219
+generated 872/1219
+generated 880/1219
+generated 888/1219
+generated 896/1219
+generated 904/1219
+generated 912/1219
+generated 920/1219
+generated 928/1219
+generated 936/1219
+generated 944/1219
+generated 952/1219
+generated 960/1219
+generated 968/1219
+generated 976/1219
+generated 984/1219
+generated 992/1219
+generated 1000/1219
+generated 1008/1219
+generated 1016/1219
+generated 1024/1219
+generated 1032/1219
+generated 1040/1219
+generated 1048/1219
+generated 1056/1219
+generated 1064/1219
+generated 1072/1219
+generated 1080/1219
+generated 1088/1219
+generated 1096/1219
+generated 1104/1219
+generated 1112/1219
+generated 1120/1219
+generated 1128/1219
+generated 1136/1219
+generated 1144/1219
+generated 1152/1219
+generated 1160/1219
+generated 1168/1219
+generated 1176/1219
+generated 1184/1219
+generated 1192/1219
+generated 1200/1219
+generated 1208/1219
+generated 1216/1219
+generated 1219/1219
+{
+  "model": {
+    "all": {
+      "dev_examples": 1219,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8901201176611118,
+      "distinct_outputs": 1217,
+      "distinct_1": 0.001944795114128766,
+      "distinct_2": 0.00431443788448041,
+      "repeated_condition_tuples": 128,
+      "within_tuple_distinct_rate": 0.9995488129844962,
+      "copied_from_train_rate": 0.006562756357670222,
+      "mean_output_tokens": 120.21739130434783
+    },
+    "rare_5_to_20": {
+      "dev_examples": 196,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.882753510045787,
+      "distinct_outputs": 196,
+      "distinct_1": 0.009943061103084898,
+      "distinct_2": 0.020138829376981745,
+      "repeated_condition_tuples": 55,
+      "within_tuple_distinct_rate": 1.0,
+      "copied_from_train_rate": 0.0,
+      "mean_output_tokens": 120.07142857142857
+    }
+  },
+  "retrieval": {
+    "all": {
+      "dev_examples": 1219,
+      "output_coverage": 0.977850697292863,
+      "all_fields_adherence": 0.977850697292863,
+      "field_adherence": {
+        "surface": 0.977850697292863,
+        "lighting": 0.977850697292863,
+        "vehicles": 0.977850697292863,
+        "primary_cause": 0.977850697292863
+      },
+      "mean_rouge_l_f1": 0.850882736518414,
+      "distinct_outputs": 253,
+      "distinct_1": 0.002834199338686821,
+      "distinct_2": 0.008305120609394838,
+      "repeated_condition_tuples": 128,
+      "within_tuple_distinct_rate": 0.28728768444713,
+      "copied_from_train_rate": 0.977850697292863,
+      "mean_output_tokens": 127.87248322147651
+    },
+    "rare_5_to_20": {
+      "dev_examples": 196,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8575621964417948,
+      "distinct_outputs": 103,
+      "distinct_1": 0.01390908019331264,
+      "distinct_2": 0.0371411601663037,
+      "repeated_condition_tuples": 55,
+      "within_tuple_distinct_rate": 0.41090909090909095,
+      "copied_from_train_rate": 1.0,
+      "mean_output_tokens": 129.85204081632654
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "pilot, not final evaluation",
+  "model": "google/flan-t5-small",
+  "requested_revision": "main",
+  "resolved_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "mode": "uniform",
+  "seed": 4705,
+  "steps": 200,
+  "steps_run": 40,
+  "stopped_early": true,
+  "batch_size": 4,
+  "lr": 0.003,
+  "training_records_used": 8,
+  "dev_records_used": {
+    "dev": 32,
+    "rare-dev": 32
+  },
+  "device": "mps",
+  "torch": "2.9.0",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.4650444984436035,
+  "last_train_loss": 0.059967562556266785,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 10,
+    "patience": 3,
+    "min_delta": 0.0,
+    "best_step": 10
+  },
+  "mean_teacher_forced_dev_loss": 0.7647831034846604,
+  "mean_teacher_forced_rare_dev_loss": 0.5311962831765413,
+  "dev_history": [
+    {
+      "step": 10,
+      "train_loss": 0.35282549262046814,
+      "dev_loss": 0.7647831034846604,
+      "rare-dev_loss": 0.5311962831765413,
+      "best": true
+    },
+    {
+      "step": 20,
+      "train_loss": 0.14492592215538025,
+      "dev_loss": 0.878393211401999,
+      "rare-dev_loss": 0.5489871639292687,
+      "best": false
+    },
+    {
+      "step": 30,
+      "train_loss": 0.11798123270273209,
+      "dev_loss": 0.960163559531793,
+      "rare-dev_loss": 0.5938051536213607,
+      "best": false
+    },
+    {
+      "step": 40,
+      "train_loss": 0.059967562556266785,
+      "dev_loss": 1.0799761950038373,
+      "rare-dev_loss": 0.6595838069915771,
+      "best": false
+    }
+  ],
+  "generation_examples": [
+    {
+      "id": "100005",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness, Lighted Road; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness, Lighted Road lighting conditions and Clear weather at the time of the crash. The crash occurred on a Not Divided Two-way with No Controls in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing to Reduce Speed to Avoid Crash was Failing to Reduce Speed to Avoid Crash, with secondary contributing"
+    },
+    {
+      "id": "100466",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Daylight; vehicles = 2; primary cause = Failing To Yield Right-of-Way.",
+      "generated": "The road surface was Dry with Daylight lighting conditions and Clear weather at the time of the crash. The crash occurred on a Not Divided Two-way with No Controls in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing To Yield Right-of-Way, with secondary contributing cause (Not Applicable).Vehicle"
+    },
+    {
+      "id": "100607",
+      "prompt": "Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness; vehicles = 2; primary cause = Failing to Reduce Speed to Avoid Crash.",
+      "generated": "The road surface was Dry with Darkness lighting conditions and Clear weather at the time of the crash. The crash occurred on a Not Divided Two-way with No Controls in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Failing to Reduce Speed to Avoid Crash was Failing to Reduce Speed to Avoid Crash, with secondary contributing cause (Not Applic"
+    }
+  ],
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}

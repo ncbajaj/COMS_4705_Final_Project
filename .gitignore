@@ -1,5 +1,10 @@
 data/
-runs/
+# Results are committed except model weights and bulky generated outputs,
+# which are packed in runs/model_outputs.tar.gz.
+runs/**/model/
+runs/**/*.pt
+runs/**/predictions.jsonl
+runs/**/samples.jsonl
 __pycache__/
 .venv/
 .pytest_cache/

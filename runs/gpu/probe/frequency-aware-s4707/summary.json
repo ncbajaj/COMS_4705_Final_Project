@@ -1,0 +1,53 @@
+{
+  "model": "runs/gpu/train-frequency-aware-s4707/model",
+  "device": "cuda",
+  "per_group": 200,
+  "seed": 4707,
+  "scenario_sentence": false,
+  "stop_probe": {
+    "common, 1-vehicle reports": {
+      "n": 39,
+      "answer": "stop",
+      "mean_p_stop": 0.9359931441453787,
+      "share_answered_correctly": 1.0,
+      "mean_p_stop_after_swapping_count": 4.2132939833084806e-10
+    },
+    "common, 2-vehicle reports": {
+      "n": 161,
+      "answer": "continue",
+      "mean_p_stop": 1.418141172256169e-10,
+      "share_answered_correctly": 1.0,
+      "mean_p_stop_after_swapping_count": 0.8889111491463939
+    },
+    "rare, 1-vehicle reports": {
+      "n": 70,
+      "answer": "stop",
+      "mean_p_stop": 0.9244454230581011,
+      "share_answered_correctly": 0.9857142857142858,
+      "mean_p_stop_after_swapping_count": 7.280965677411504e-10
+    },
+    "rare, 2-vehicle reports": {
+      "n": 82,
+      "answer": "continue",
+      "mean_p_stop": 1.5185652977718632e-10,
+      "share_answered_correctly": 1.0,
+      "mean_p_stop_after_swapping_count": 0.9139173270725622
+    }
+  },
+  "weather_probe": {
+    "common": {
+      "n": 200,
+      "mean_tv_to_real_distribution": 0.02848289705926902,
+      "mean_model_shift_when_surface_swapped": 0.526400788552619,
+      "mean_real_shift_for_same_swaps": 0.6657838063753637,
+      "share_of_real_shift_reproduced": 0.7906482307198657
+    },
+    "rare": {
+      "n": 196,
+      "mean_tv_to_real_distribution": 0.07542825905190655,
+      "mean_model_shift_when_surface_swapped": 0.5470353561849572,
+      "mean_real_shift_for_same_swaps": 0.6530597563381296,
+      "share_of_real_shift_reproduced": 0.8376497722847326
+    }
+  }
+}

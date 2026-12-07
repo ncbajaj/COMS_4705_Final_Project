@@ -1,0 +1,232 @@
+generated 8/1199
+generated 16/1199
+generated 24/1199
+generated 32/1199
+generated 40/1199
+generated 48/1199
+generated 56/1199
+generated 64/1199
+generated 72/1199
+generated 80/1199
+generated 88/1199
+generated 96/1199
+generated 104/1199
+generated 112/1199
+generated 120/1199
+generated 128/1199
+generated 136/1199
+generated 144/1199
+generated 152/1199
+generated 160/1199
+generated 168/1199
+generated 176/1199
+generated 184/1199
+generated 192/1199
+generated 200/1199
+generated 208/1199
+generated 216/1199
+generated 224/1199
+generated 232/1199
+generated 240/1199
+generated 248/1199
+generated 256/1199
+generated 264/1199
+generated 272/1199
+generated 280/1199
+generated 288/1199
+generated 296/1199
+generated 304/1199
+generated 312/1199
+generated 320/1199
+generated 328/1199
+generated 336/1199
+generated 344/1199
+generated 352/1199
+generated 360/1199
+generated 368/1199
+generated 376/1199
+generated 384/1199
+generated 392/1199
+generated 400/1199
+generated 408/1199
+generated 416/1199
+generated 424/1199
+generated 432/1199
+generated 440/1199
+generated 448/1199
+generated 456/1199
+generated 464/1199
+generated 472/1199
+generated 480/1199
+generated 488/1199
+generated 496/1199
+generated 504/1199
+generated 512/1199
+generated 520/1199
+generated 528/1199
+generated 536/1199
+generated 544/1199
+generated 552/1199
+generated 560/1199
+generated 568/1199
+generated 576/1199
+generated 584/1199
+generated 592/1199
+generated 600/1199
+generated 608/1199
+generated 616/1199
+generated 624/1199
+generated 632/1199
+generated 640/1199
+generated 648/1199
+generated 656/1199
+generated 664/1199
+generated 672/1199
+generated 680/1199
+generated 688/1199
+generated 696/1199
+generated 704/1199
+generated 712/1199
+generated 720/1199
+generated 728/1199
+generated 736/1199
+generated 744/1199
+generated 752/1199
+generated 760/1199
+generated 768/1199
+generated 776/1199
+generated 784/1199
+generated 792/1199
+generated 800/1199
+generated 808/1199
+generated 816/1199
+generated 824/1199
+generated 832/1199
+generated 840/1199
+generated 848/1199
+generated 856/1199
+generated 864/1199
+generated 872/1199
+generated 880/1199
+generated 888/1199
+generated 896/1199
+generated 904/1199
+generated 912/1199
+generated 920/1199
+generated 928/1199
+generated 936/1199
+generated 944/1199
+generated 952/1199
+generated 960/1199
+generated 968/1199
+generated 976/1199
+generated 984/1199
+generated 992/1199
+generated 1000/1199
+generated 1008/1199
+generated 1016/1199
+generated 1024/1199
+generated 1032/1199
+generated 1040/1199
+generated 1048/1199
+generated 1056/1199
+generated 1064/1199
+generated 1072/1199
+generated 1080/1199
+generated 1088/1199
+generated 1096/1199
+generated 1104/1199
+generated 1112/1199
+generated 1120/1199
+generated 1128/1199
+generated 1136/1199
+generated 1144/1199
+generated 1152/1199
+generated 1160/1199
+generated 1168/1199
+generated 1176/1199
+generated 1184/1199
+generated 1192/1199
+generated 1199/1199
+{
+  "model": {
+    "all": {
+      "dev_examples": 1199,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.881712650161232,
+      "distinct_outputs": 1192,
+      "distinct_1": 0.00251726763287675,
+      "distinct_2": 0.007649003416462647,
+      "repeated_condition_tuples": 140,
+      "within_tuple_distinct_rate": 0.9962263967371846,
+      "copied_from_train_rate": 0.019182652210175146,
+      "mean_output_tokens": 121.5954962468724
+    },
+    "rare_5_to_20": {
+      "dev_examples": 207,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8718590338239696,
+      "distinct_outputs": 206,
+      "distinct_1": 0.011939706465688218,
+      "distinct_2": 0.02975642922849258,
+      "repeated_condition_tuples": 54,
+      "within_tuple_distinct_rate": 0.9953703703703703,
+      "copied_from_train_rate": 0.004830917874396135,
+      "mean_output_tokens": 121.78743961352657
+    }
+  },
+  "retrieval": {
+    "all": {
+      "dev_examples": 1199,
+      "output_coverage": 0.9774812343619683,
+      "all_fields_adherence": 0.9774812343619683,
+      "field_adherence": {
+        "surface": 0.9774812343619683,
+        "lighting": 0.9774812343619683,
+        "vehicles": 0.9774812343619683,
+        "primary_cause": 0.9774812343619683
+      },
+      "mean_rouge_l_f1": 0.8478353263466134,
+      "distinct_outputs": 249,
+      "distinct_1": 0.0028009906103908144,
+      "distinct_2": 0.008328550645329204,
+      "repeated_condition_tuples": 139,
+      "within_tuple_distinct_rate": 0.29328252248489195,
+      "copied_from_train_rate": 0.9774812343619683,
+      "mean_output_tokens": 128.85494880546077
+    },
+    "rare_5_to_20": {
+      "dev_examples": 207,
+      "output_coverage": 1.0,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8645767163023642,
+      "distinct_outputs": 105,
+      "distinct_1": 0.012856984519895075,
+      "distinct_2": 0.03265078183172003,
+      "repeated_condition_tuples": 54,
+      "within_tuple_distinct_rate": 0.39197530864197533,
+      "copied_from_train_rate": 1.0,
+      "mean_output_tokens": 130.7584541062802
+    }
+  }
+}

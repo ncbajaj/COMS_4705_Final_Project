@@ -1,0 +1,101 @@
+{
+  "status": "rare-tuple event diversity; development and test narratives not read",
+  "model": "runs/gpu-small/train-uniform-s4707/model",
+  "k": 5,
+  "seed": 4707,
+  "tuples": 156,
+  "requested_revision": null,
+  "resolved_revision": null,
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "generation": {
+    "max_new_tokens": 192,
+    "do_sample": true,
+    "top_p": 0.9,
+    "temperature": 1.0
+  },
+  "results": {
+    "model": {
+      "tuples": 156,
+      "samples_per_tuple": 5,
+      "samples": 780,
+      "event_parse_rate": 1.0,
+      "mean_distinct_signatures_per_tuple": 4.641025641025641,
+      "tuples_with_multiple_signatures": 1.0,
+      "valid_sample_rate": 0.9756410256410256,
+      "mean_distinct_valid_signatures_per_tuple": 4.519230769230769,
+      "mean_distinct_texts_per_tuple": 4.993589743589744,
+      "field_variation": {
+        "weather": 0.33974358974358976,
+        "road_layout": 0.9615384615384616,
+        "traffic_control": 0.6602564102564102,
+        "work_zone": 0.09615384615384616,
+        "secondary_cause": 0.9807692307692307,
+        "heading_relation": 0.47435897435897434,
+        "maneuvers": 0.0
+      },
+      "all_fields_adherence": 0.9871794871794872,
+      "vehicle_count_consistency": 0.9884615384615385,
+      "copied_from_train_rate": 0.005128205128205128,
+      "novel_signature_given_conditions_rate": 0.8474358974358974,
+      "novel_signature_anywhere_rate": 0.11794871794871795
+    },
+    "reference": {
+      "tuples": 156,
+      "samples_per_tuple": 5,
+      "samples": 780,
+      "event_parse_rate": 1.0,
+      "mean_distinct_signatures_per_tuple": 4.839743589743589,
+      "tuples_with_multiple_signatures": 1.0,
+      "valid_sample_rate": 1.0,
+      "mean_distinct_valid_signatures_per_tuple": 4.839743589743589,
+      "mean_distinct_texts_per_tuple": 5.0,
+      "field_variation": {
+        "weather": 0.5192307692307693,
+        "road_layout": 0.967948717948718,
+        "traffic_control": 0.8589743589743589,
+        "work_zone": 0.08974358974358974,
+        "secondary_cause": 0.9871794871794872,
+        "heading_relation": 0.532051282051282,
+        "maneuvers": 0.038461538461538464
+      },
+      "all_fields_adherence": 1.0,
+      "vehicle_count_consistency": 1.0,
+      "copied_from_train_rate": 1.0,
+      "novel_signature_given_conditions_rate": 0.0,
+      "novel_signature_anywhere_rate": 0.0
+    },
+    "retrieval": {
+      "tuples": 156,
+      "samples_per_tuple": 5,
+      "samples": 780,
+      "event_parse_rate": 1.0,
+      "mean_distinct_signatures_per_tuple": 1.0,
+      "tuples_with_multiple_signatures": 0.0,
+      "valid_sample_rate": 1.0,
+      "mean_distinct_valid_signatures_per_tuple": 1.0,
+      "mean_distinct_texts_per_tuple": 1.0,
+      "field_variation": {
+        "weather": 0.0,
+        "road_layout": 0.0,
+        "traffic_control": 0.0,
+        "work_zone": 0.0,
+        "secondary_cause": 0.0,
+        "heading_relation": 0.0,
+        "maneuvers": 0.0
+      },
+      "all_fields_adherence": 1.0,
+      "vehicle_count_consistency": 1.0,
+      "copied_from_train_rate": 1.0,
+      "novel_signature_given_conditions_rate": 0.0,
+      "novel_signature_anywhere_rate": 0.0
+    }
+  },
+  "notes": [
+    "Event signature: weather, road layout, traffic control, work zone, secondary cause, first-two-vehicle heading relation, and maneuvers (see rarecrash/events.py).",
+    "Every source vehicle is 'traveling straight ahead', so maneuvers cannot vary in real data.",
+    "Reference narratives come from training, so their copy rate is 1 and novelty 0 by construction.",
+    "A novel signature is not an error; samples.jsonl flags them for the blinded review."
+  ]
+}

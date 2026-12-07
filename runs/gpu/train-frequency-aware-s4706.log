@@ -1,0 +1,66 @@
+step=1/3000 train_loss=3.1259
+eval step=250 dev_loss=0.1380 rare-dev_loss=0.1433 *best*
+eval step=500 dev_loss=0.1307 rare-dev_loss=0.1339 *best*
+step=600/3000 train_loss=0.1154
+eval step=750 dev_loss=0.1311 rare-dev_loss=0.1348
+eval step=1000 dev_loss=0.1279 rare-dev_loss=0.1323 *best*
+step=1200/3000 train_loss=0.1342
+eval step=1250 dev_loss=0.1261 rare-dev_loss=0.1288 *best*
+eval step=1500 dev_loss=0.1262 rare-dev_loss=0.1305
+eval step=1750 dev_loss=0.1264 rare-dev_loss=0.1285
+step=1800/3000 train_loss=0.1406
+eval step=2000 dev_loss=0.1271 rare-dev_loss=0.1336
+eval step=2250 dev_loss=0.1275 rare-dev_loss=0.1329
+step=2400/3000 train_loss=0.1536
+eval step=2500 dev_loss=0.1262 rare-dev_loss=0.1319
+eval step=2750 dev_loss=0.1267 rare-dev_loss=0.1339
+step=3000/3000 train_loss=0.1042
+eval step=3000 dev_loss=0.1270 rare-dev_loss=0.1324
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "frequency-aware",
+  "seed": 4706,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.5,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.29273690049531287
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 2025.2,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.125934600830078,
+  "last_train_loss": 0.10417923331260681,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 1250
+  },
+  "mean_teacher_forced_dev_loss": 0.12606256937423233,
+  "mean_teacher_forced_rare_dev_loss": 0.12876531574875116,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}

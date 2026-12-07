@@ -1,0 +1,82 @@
+step=1/3000 train_loss=3.1586
+eval step=250 dev_loss=0.1383 rare-dev_loss=0.1463 *best*
+eval step=500 dev_loss=0.1319 rare-dev_loss=0.1377 *best*
+step=600/3000 train_loss=0.1526
+eval step=750 dev_loss=0.1280 rare-dev_loss=0.1313 *best*
+eval step=1000 dev_loss=0.1271 rare-dev_loss=0.1309 *best*
+step=1200/3000 train_loss=0.1093
+eval step=1250 dev_loss=0.1246 rare-dev_loss=0.1278 *best*
+eval step=1500 dev_loss=0.1246 rare-dev_loss=0.1277 *best*
+resumed from step 1500 (runs/gpu/train-uniform-s4705/resume.pt)
+eval step=1750 dev_loss=0.1242 rare-dev_loss=0.1265 *best*
+step=1800/3000 train_loss=0.1239
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/neilb/COMS_4705_Final_Project/rarecrash/train.py", line 452, in <module>
+    main()
+  File "/home/neilb/COMS_4705_Final_Project/rarecrash/train.py", line 362, in main
+    part = F.cross_entropy(logits.float().transpose(1, 2), labels,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/neilb/COMS_4705_Final_Project/.venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3458, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA driver error: device not ready
+[W1205 17:26:10.783574121 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+resumed from step 1750 (runs/gpu/train-uniform-s4705/resume.pt)
+step=1800/3000 train_loss=0.1239
+eval step=2000 dev_loss=0.1239 rare-dev_loss=0.1259 *best*
+eval step=2250 dev_loss=0.1246 rare-dev_loss=0.1275
+step=2400/3000 train_loss=0.1523
+eval step=2500 dev_loss=0.1242 rare-dev_loss=0.1268
+eval step=2750 dev_loss=0.1238 rare-dev_loss=0.1257 *best*
+step=3000/3000 train_loss=0.1174
+eval step=3000 dev_loss=0.1229 rare-dev_loss=0.1252 *best*
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "uniform",
+  "seed": 4705,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.0,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.16467532467532467
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": 1750,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 9240.9,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.1586108207702637,
+  "last_train_loss": 0.11742697283625603,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 3000
+  },
+  "mean_teacher_forced_dev_loss": 0.12287704181460889,
+  "mean_teacher_forced_rare_dev_loss": 0.12516594071853526,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}

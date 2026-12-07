@@ -1,0 +1,621 @@
+
+== 11:31:13  environment
+CUDA: True NVIDIA GeForce RTX 4060 Laptop GPU
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.14
+bf16: 1
+scenario sentence: 0 (results in runs/gpu)
+
+== 11:31:19  data
+{"archive": "data/safetraffic-v0.1.0.zip", "sha256": "9641f5d782048c86cde46a788ff0fae6e6ff0227039652c251a65789200ebbc3"}
+{
+  "source": "https://zenodo.org/records/16896765/files/Puw242/SafeTraffic-v0.1.0.zip?download=1",
+  "archive_sha256": "9641f5d782048c86cde46a788ff0fae6e6ff0227039652c251a65789200ebbc3",
+  "original_illinois_ids": 14814,
+  "retained": 12043,
+  "excluded": {
+    "outside_schema": 500,
+    "unknown_cause": 2185,
+    "duplicate_target": 86
+  },
+  "split_counts": {
+    "train": 9625,
+    "test": 1199,
+    "dev": 1219
+  },
+  "split_rule": "SHA256('rarecrash-v1:' + Illinois crash ID), 80/10/10",
+  "target_rule": "from road-surface sentence up to first driver-description marker",
+  "processed_sha256": {
+    "train": "d9b2abdce36cf7726c1b6337de1c9df6504acbe61ba2abd354b74ea6bdb5a97d",
+    "dev": "913aa366c908480f17935e8067153a70f8abc9ef070e24596d6889542036961a",
+    "test": "7f4ce2a2dd907a2352415b43bf4ea96aae1027de43f4e2f506d935050595ebf4"
+  }
+}
+split matches milestone: (9625, 1219, 1199, 156)
+
+== 11:31:26  train uniform seed 4705
+step=1/3000 train_loss=3.1586
+eval step=250 dev_loss=0.1383 rare-dev_loss=0.1463 *best*
+eval step=500 dev_loss=0.1319 rare-dev_loss=0.1377 *best*
+step=600/3000 train_loss=0.1526
+eval step=750 dev_loss=0.1280 rare-dev_loss=0.1313 *best*
+eval step=1000 dev_loss=0.1271 rare-dev_loss=0.1309 *best*
+step=1200/3000 train_loss=0.1093
+eval step=1250 dev_loss=0.1246 rare-dev_loss=0.1278 *best*
+eval step=1500 dev_loss=0.1246 rare-dev_loss=0.1277 *best*
+
+== 17:21:46  environment
+CUDA: True NVIDIA GeForce RTX 4060 Laptop GPU
+[W1205 17:21:49.324612157 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.14
+[W1205 17:21:51.459844535 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+bf16: 1
+scenario sentence: 0 (results in runs/gpu)
+
+== 17:21:51  data
+split matches milestone: (9625, 1219, 1199, 156)
+
+== 17:21:51  train uniform seed 4705
+resumed from step 1500 (runs/gpu/train-uniform-s4705/resume.pt)
+eval step=1750 dev_loss=0.1242 rare-dev_loss=0.1265 *best*
+step=1800/3000 train_loss=0.1239
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/neilb/COMS_4705_Final_Project/rarecrash/train.py", line 452, in <module>
+    main()
+  File "/home/neilb/COMS_4705_Final_Project/rarecrash/train.py", line 362, in main
+    part = F.cross_entropy(logits.float().transpose(1, 2), labels,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/neilb/COMS_4705_Final_Project/.venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3458, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA driver error: device not ready
+[W1205 17:26:10.783574121 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+
+== 17:27:24  environment
+CUDA: True NVIDIA GeForce RTX 4060 Laptop GPU
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.14
+bf16: 1
+scenario sentence: 0 (results in runs/gpu)
+
+== 17:27:27  data
+split matches milestone: (9625, 1219, 1199, 156)
+
+== 17:27:27  train uniform seed 4705
+resumed from step 1750 (runs/gpu/train-uniform-s4705/resume.pt)
+step=1800/3000 train_loss=0.1239
+eval step=2000 dev_loss=0.1239 rare-dev_loss=0.1259 *best*
+eval step=2250 dev_loss=0.1246 rare-dev_loss=0.1275
+step=2400/3000 train_loss=0.1523
+eval step=2500 dev_loss=0.1242 rare-dev_loss=0.1268
+eval step=2750 dev_loss=0.1238 rare-dev_loss=0.1257 *best*
+step=3000/3000 train_loss=0.1174
+eval step=3000 dev_loss=0.1229 rare-dev_loss=0.1252 *best*
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "uniform",
+  "seed": 4705,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.0,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.16467532467532467
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": 1750,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 9240.9,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.1586108207702637,
+  "last_train_loss": 0.11742697283625603,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 3000
+  },
+  "mean_teacher_forced_dev_loss": 0.12287704181460889,
+  "mean_teacher_forced_rare_dev_loss": 0.12516594071853526,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 17:41:04  train frequency-aware seed 4705
+step=1/3000 train_loss=3.0782
+eval step=250 dev_loss=0.1380 rare-dev_loss=0.1426 *best*
+eval step=500 dev_loss=0.1312 rare-dev_loss=0.1342 *best*
+step=600/3000 train_loss=0.1190
+eval step=750 dev_loss=0.1292 rare-dev_loss=0.1321 *best*
+eval step=1000 dev_loss=0.1286 rare-dev_loss=0.1327 *best*
+step=1200/3000 train_loss=0.1323
+eval step=1250 dev_loss=0.1268 rare-dev_loss=0.1302 *best*
+eval step=1500 dev_loss=0.1271 rare-dev_loss=0.1311
+eval step=1750 dev_loss=0.1267 rare-dev_loss=0.1316 *best*
+step=1800/3000 train_loss=0.1115
+eval step=2000 dev_loss=0.1255 rare-dev_loss=0.1296 *best*
+eval step=2250 dev_loss=0.1265 rare-dev_loss=0.1317
+step=2400/3000 train_loss=0.1443
+eval step=2500 dev_loss=0.1270 rare-dev_loss=0.1328
+eval step=2750 dev_loss=0.1278 rare-dev_loss=0.1357
+step=3000/3000 train_loss=0.2079
+eval step=3000 dev_loss=0.1267 rare-dev_loss=0.1311
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "frequency-aware",
+  "seed": 4705,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.5,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.29273690049531287
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 2742.1,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.0781593322753906,
+  "last_train_loss": 0.20792920887470245,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 2000
+  },
+  "mean_teacher_forced_dev_loss": 0.12545180194526054,
+  "mean_teacher_forced_rare_dev_loss": 0.12962045068187372,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 18:26:51  train uniform seed 4706
+step=1/3000 train_loss=3.0386
+eval step=250 dev_loss=0.1372 rare-dev_loss=0.1455 *best*
+eval step=500 dev_loss=0.1306 rare-dev_loss=0.1372 *best*
+step=600/3000 train_loss=0.1111
+eval step=750 dev_loss=0.1284 rare-dev_loss=0.1329 *best*
+eval step=1000 dev_loss=0.1269 rare-dev_loss=0.1299 *best*
+step=1200/3000 train_loss=0.1584
+eval step=1250 dev_loss=0.1265 rare-dev_loss=0.1292 *best*
+eval step=1500 dev_loss=0.1253 rare-dev_loss=0.1283 *best*
+eval step=1750 dev_loss=0.1244 rare-dev_loss=0.1271 *best*
+step=1800/3000 train_loss=0.1528
+eval step=2000 dev_loss=0.1247 rare-dev_loss=0.1278
+eval step=2250 dev_loss=0.1252 rare-dev_loss=0.1279
+step=2400/3000 train_loss=0.1827
+eval step=2500 dev_loss=0.1241 rare-dev_loss=0.1262 *best*
+eval step=2750 dev_loss=0.1237 rare-dev_loss=0.1257 *best*
+step=3000/3000 train_loss=0.1391
+eval step=3000 dev_loss=0.1230 rare-dev_loss=0.1266 *best*
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "uniform",
+  "seed": 4706,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.0,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.16467532467532467
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 1965.9,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.0386269092559814,
+  "last_train_loss": 0.13914625346660614,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 3000
+  },
+  "mean_teacher_forced_dev_loss": 0.12303150440638823,
+  "mean_teacher_forced_rare_dev_loss": 0.1265712139595832,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 18:59:42  train frequency-aware seed 4706
+step=1/3000 train_loss=3.1259
+eval step=250 dev_loss=0.1380 rare-dev_loss=0.1433 *best*
+eval step=500 dev_loss=0.1307 rare-dev_loss=0.1339 *best*
+step=600/3000 train_loss=0.1154
+eval step=750 dev_loss=0.1311 rare-dev_loss=0.1348
+eval step=1000 dev_loss=0.1279 rare-dev_loss=0.1323 *best*
+step=1200/3000 train_loss=0.1342
+eval step=1250 dev_loss=0.1261 rare-dev_loss=0.1288 *best*
+eval step=1500 dev_loss=0.1262 rare-dev_loss=0.1305
+eval step=1750 dev_loss=0.1264 rare-dev_loss=0.1285
+step=1800/3000 train_loss=0.1406
+eval step=2000 dev_loss=0.1271 rare-dev_loss=0.1336
+eval step=2250 dev_loss=0.1275 rare-dev_loss=0.1329
+step=2400/3000 train_loss=0.1536
+eval step=2500 dev_loss=0.1262 rare-dev_loss=0.1319
+eval step=2750 dev_loss=0.1267 rare-dev_loss=0.1339
+step=3000/3000 train_loss=0.1042
+eval step=3000 dev_loss=0.1270 rare-dev_loss=0.1324
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "frequency-aware",
+  "seed": 4706,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.5,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.29273690049531287
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 2025.2,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.125934600830078,
+  "last_train_loss": 0.10417923331260681,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 1250
+  },
+  "mean_teacher_forced_dev_loss": 0.12606256937423233,
+  "mean_teacher_forced_rare_dev_loss": 0.12876531574875116,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 19:33:32  train uniform seed 4707
+step=1/3000 train_loss=3.0711
+eval step=250 dev_loss=0.1389 rare-dev_loss=0.1461 *best*
+eval step=500 dev_loss=0.1301 rare-dev_loss=0.1360 *best*
+step=600/3000 train_loss=0.1566
+eval step=750 dev_loss=0.1283 rare-dev_loss=0.1335 *best*
+eval step=1000 dev_loss=0.1261 rare-dev_loss=0.1294 *best*
+step=1200/3000 train_loss=0.1758
+eval step=1250 dev_loss=0.1248 rare-dev_loss=0.1289 *best*
+eval step=1500 dev_loss=0.1256 rare-dev_loss=0.1290
+eval step=1750 dev_loss=0.1251 rare-dev_loss=0.1271
+step=1800/3000 train_loss=0.1123
+eval step=2000 dev_loss=0.1239 rare-dev_loss=0.1272 *best*
+eval step=2250 dev_loss=0.1243 rare-dev_loss=0.1266
+step=2400/3000 train_loss=0.1805
+eval step=2500 dev_loss=0.1243 rare-dev_loss=0.1270
+eval step=2750 dev_loss=0.1230 rare-dev_loss=0.1262 *best*
+step=3000/3000 train_loss=0.1325
+eval step=3000 dev_loss=0.1232 rare-dev_loss=0.1264
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "uniform",
+  "seed": 4707,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.0,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.16467532467532467
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 1981.7,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.071088671684265,
+  "last_train_loss": 0.13251546397805214,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 2750
+  },
+  "mean_teacher_forced_dev_loss": 0.12298186274949795,
+  "mean_teacher_forced_rare_dev_loss": 0.12623537529488,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 20:06:38  train frequency-aware seed 4707
+step=1/3000 train_loss=3.0540
+eval step=250 dev_loss=0.1382 rare-dev_loss=0.1428 *best*
+eval step=500 dev_loss=0.1315 rare-dev_loss=0.1354 *best*
+step=600/3000 train_loss=0.1642
+eval step=750 dev_loss=0.1296 rare-dev_loss=0.1328 *best*
+eval step=1000 dev_loss=0.1274 rare-dev_loss=0.1290 *best*
+step=1200/3000 train_loss=0.1063
+eval step=1250 dev_loss=0.1278 rare-dev_loss=0.1303
+eval step=1500 dev_loss=0.1266 rare-dev_loss=0.1299 *best*
+eval step=1750 dev_loss=0.1273 rare-dev_loss=0.1306
+step=1800/3000 train_loss=0.1130
+eval step=2000 dev_loss=0.1289 rare-dev_loss=0.1350
+eval step=2250 dev_loss=0.1255 rare-dev_loss=0.1293 *best*
+step=2400/3000 train_loss=0.1520
+eval step=2500 dev_loss=0.1262 rare-dev_loss=0.1309
+eval step=2750 dev_loss=0.1263 rare-dev_loss=0.1307
+step=3000/3000 train_loss=0.1224
+eval step=3000 dev_loss=0.1276 rare-dev_loss=0.1324
+{
+  "status": "training run",
+  "model": "google/flan-t5-base",
+  "requested_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "resolved_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "mode": "frequency-aware",
+  "seed": 4707,
+  "scenario_sentence": false,
+  "sampling_alpha": 0.5,
+  "sampling": {
+    "alpha": 0.5,
+    "rare_mass_uniform": 0.16467532467532467,
+    "rare_mass_effective": 0.29273690049531287
+  },
+  "steps": 3000,
+  "steps_run": 3000,
+  "stopped_early": false,
+  "resumed_from_step": null,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0003,
+  "training_records_used": 9625,
+  "dev_records_used": {
+    "dev": 1219,
+    "rare-dev": 196
+  },
+  "device": "cuda",
+  "bf16": true,
+  "git": {
+    "commit": "df61b49c8f080c9fbbebb1ebe65963b6ce1166f9",
+    "dirty": false
+  },
+  "elapsed_seconds": 2060.5,
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "first_train_loss": 3.0539549589157104,
+  "last_train_loss": 0.12239133566617966,
+  "selection": {
+    "select_on": "dev",
+    "eval_every": 250,
+    "patience": 0,
+    "min_delta": 0.0,
+    "best_step": 2250
+  },
+  "mean_teacher_forced_dev_loss": 0.12554589103390879,
+  "mean_teacher_forced_rare_dev_loss": 0.12930475542207762,
+  "warning": "Pilot loss is a plumbing check, not a comparable model-quality result."
+}
+
+== 20:41:03  eval uniform-s4705-greedy
+
+== 20:48:25  eval uniform-s4705-sample-s1
+
+== 20:56:41  eval uniform-s4705-sample-s2
+
+== 21:05:06  eval uniform-s4705-sample-s3
+
+== 21:13:10  eval frequency-aware-s4705-greedy
+
+== 21:21:04  eval frequency-aware-s4705-sample-s1
+
+== 21:29:02  eval frequency-aware-s4705-sample-s2
+
+== 21:36:49  eval frequency-aware-s4705-sample-s3
+
+== 21:45:03  eval uniform-s4706-greedy
+
+== 21:52:39  eval uniform-s4706-sample-s1
+
+== 22:00:10  eval uniform-s4706-sample-s2
+
+== 22:07:45  eval uniform-s4706-sample-s3
+
+== 22:15:58  eval frequency-aware-s4706-greedy
+
+== 22:23:18  eval frequency-aware-s4706-sample-s1
+
+== 22:31:32  eval frequency-aware-s4706-sample-s2
+
+== 22:40:02  eval frequency-aware-s4706-sample-s3
+
+== 22:48:12  eval uniform-s4707-greedy
+
+== 22:55:41  eval uniform-s4707-sample-s1
+
+== 23:04:17  eval uniform-s4707-sample-s2
+
+== 23:12:18  eval uniform-s4707-sample-s3
+
+== 23:20:39  eval frequency-aware-s4707-greedy
+
+== 23:28:18  eval frequency-aware-s4707-sample-s1
+
+== 23:35:49  eval frequency-aware-s4707-sample-s2
+
+== 23:43:22  eval frequency-aware-s4707-sample-s3
+
+== 23:51:28  eval control-untuned
+
+== 23:53:51  diversity uniform seed 4705
+
+== 23:55:17  diversity frequency-aware seed 4705
+
+== 23:56:57  diversity uniform seed 4706
+
+== 23:58:28  diversity frequency-aware seed 4706
+
+== 23:59:52  diversity uniform seed 4707
+
+== 00:01:16  diversity frequency-aware seed 4707
+
+== 00:02:53  probe uniform seed 4705
+
+== 00:04:49  probe frequency-aware seed 4705
+
+== 00:06:29  probe uniform seed 4706
+
+== 00:08:05  probe frequency-aware seed 4706
+
+== 00:10:05  probe uniform seed 4707
+
+== 00:11:42  probe frequency-aware seed 4707
+
+== 00:13:19  comparison
+### All development records
+
+| system | runs | adherence | ROUGE-L | within-tuple distinct | distinct-2 | copied |
+|---|---|---|---|---|---|---|
+| retrieval | 1 | 0.978 | 0.851 | 0.287 | 0.008 | 0.978 |
+| uniform-greedy | 3 | 1.000 ± 0.000 | 0.892 ± 0.003 | 0.287 ± 0.000 | 0.002 ± 0.000 | 0.057 ± 0.027 |
+| uniform-sample | 9 | 1.000 ± 0.000 | 0.884 ± 0.005 | 0.999 ± 0.001 | 0.007 ± 0.002 | 0.014 ± 0.006 |
+| frequency-aware-greedy | 3 | 1.000 ± 0.000 | 0.890 ± 0.002 | 0.287 ± 0.000 | 0.002 ± 0.000 | 0.034 ± 0.024 |
+| frequency-aware-sample | 9 | 1.000 ± 0.000 | 0.885 ± 0.004 | 0.999 ± 0.001 | 0.006 ± 0.002 | 0.013 ± 0.004 |
+| control-untuned | 1 | 0.000 | 0.244 | 0.287 | 0.022 | 0.000 |
+
+### Rare-tuple development records (5-20 training examples)
+
+| system | runs | adherence | ROUGE-L | within-tuple distinct | distinct-2 | copied |
+|---|---|---|---|---|---|---|
+| retrieval | 1 | 1.000 | 0.858 | 0.411 | 0.037 | 1.000 |
+| uniform-greedy | 3 | 1.000 ± 0.000 | 0.887 ± 0.003 | 0.411 ± 0.000 | 0.013 ± 0.001 | 0.005 ± 0.005 |
+| uniform-sample | 9 | 1.000 ± 0.000 | 0.878 ± 0.005 | 1.000 ± 0.000 | 0.026 ± 0.004 | 0.004 ± 0.007 |
+| frequency-aware-greedy | 3 | 1.000 ± 0.000 | 0.885 ± 0.001 | 0.411 ± 0.000 | 0.013 ± 0.001 | 0.007 ± 0.006 |
+| frequency-aware-sample | 9 | 1.000 ± 0.000 | 0.879 ± 0.005 | 1.000 ± 0.000 | 0.024 ± 0.004 | 0.003 ± 0.004 |
+| control-untuned | 1 | 0.000 | 0.251 | 0.411 | 0.082 | 0.000 |
+
+### Rare-tuple development records: mean and 95% bootstrap CI (1000 resamples of development records)
+
+| system | records | adherence | ROUGE-L |
+|---|---|---|---|
+| retrieval | 196 | 1.000 [1.000, 1.000] | 0.858 [0.843, 0.872] |
+| uniform-greedy | 196 | 1.000 [1.000, 1.000] | 0.887 [0.875, 0.897] |
+| uniform-sample | 196 | 1.000 [1.000, 1.000] | 0.878 [0.867, 0.888] |
+| frequency-aware-greedy | 196 | 1.000 [1.000, 1.000] | 0.885 [0.873, 0.896] |
+| frequency-aware-sample | 196 | 1.000 [1.000, 1.000] | 0.879 [0.867, 0.889] |
+| control-untuned | 196 | 0.000 [0.000, 0.000] | 0.251 [0.243, 0.258] |
+
+Mean ± standard deviation across runs with the same label (sampling seeds). Development data only.
+
+### Event-level diversity on rare condition tuples (5 outputs per tuple)
+
+| metric | reference (real) | retrieval | uniform | frequency-aware |
+|---|---|---|---|---|
+| distinct event signatures / tuple | 4.833 | 1.000 | 4.690 ± 0.032 | 4.718 ± 0.045 |
+| distinct signatures / tuple, valid samples only | 4.833 | 1.000 | 4.618 ± 0.027 | 4.643 ± 0.045 |
+| valid samples | 1.000 | 1.000 | 0.985 ± 0.008 | 0.984 ± 0.007 |
+| tuples with >1 signature | 1.000 | 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| adherence | 1.000 | 1.000 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| vehicle-count consistent | 1.000 | 1.000 | 0.985 ± 0.008 | 0.984 ± 0.007 |
+| event fields parsed | 1.000 | 1.000 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| copied | 1.000 | 1.000 | 0.003 ± 0.001 | 0.003 ± 0.003 |
+| signature new for these conditions | 0.000 | 0.000 | 0.850 ± 0.022 | 0.847 ± 0.010 |
+| signature new anywhere | 0.000 | 0.000 | 0.126 ± 0.029 | 0.122 ± 0.013 |
+| varies: weather | 0.538 | 0.000 | 0.376 ± 0.043 | 0.395 ± 0.032 |
+| varies: road_layout | 0.955 | 0.000 | 0.953 ± 0.016 | 0.972 ± 0.013 |
+| varies: traffic_control | 0.827 | 0.000 | 0.735 ± 0.015 | 0.799 ± 0.033 |
+| varies: work_zone | 0.077 | 0.000 | 0.041 ± 0.016 | 0.045 ± 0.042 |
+| varies: secondary_cause | 0.987 | 0.000 | 0.979 ± 0.021 | 0.979 ± 0.010 |
+| varies: heading_relation | 0.538 | 0.000 | 0.466 ± 0.065 | 0.466 ± 0.064 |
+| varies: maneuvers | 0.058 | 0.000 | 0.000 ± 0.000 | 0.013 ± 0.022 |
+
+'varies' is the share of tuples in which that event field takes more than one value. Reference rows are real training narratives for the same tuples. Columns with several runs show mean ± standard deviation across runs.
+
+
+== 00:13:20  done: results in runs/gpu (comparison.md, train-*/run.json, eval/*/summary.json, probe/*/summary.json)
