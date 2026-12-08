@@ -1,11 +1,14 @@
 {
   "predictions": "runs/gpu/eval/uniform-s4705-sample-s1/predictions.jsonl",
-  "items": 40,
-  "requested": 40,
+  "items": 80,
+  "requested": 80,
   "seed": 4705,
   "rare_only": true,
   "reviewers": [
-    "ziqi",
-    "neil"
-  ]
+    "ziqi"
+  ],
+  "sheets": {
+    "sheet_ziqi.csv": "items 1-40; AI-proposed ratings checked and accepted by Ziqi",
+    "sheet_neil.csv": "items 41-80; filename retained for continuity; AI-proposed ratings uploaded at Ziqi's request, pending item-by-item verification by Ziqi; not reviewed by Neil"
+  }
 }
