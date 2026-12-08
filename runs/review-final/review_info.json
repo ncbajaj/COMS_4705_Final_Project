@@ -1,0 +1,11 @@
+{
+  "predictions": "runs/gpu/eval/uniform-s4705-sample-s1/predictions.jsonl",
+  "items": 40,
+  "requested": 40,
+  "seed": 4705,
+  "rare_only": true,
+  "reviewers": [
+    "ziqi",
+    "neil"
+  ]
+}

@@ -5,6 +5,7 @@ runs/**/model/
 runs/**/*.pt
 runs/**/predictions.jsonl
 runs/**/samples.jsonl
+runs/review-final/key.csv
 __pycache__/
 .venv/
 .pytest_cache/
