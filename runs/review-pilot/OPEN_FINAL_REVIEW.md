@@ -11,4 +11,4 @@ The updated final-model review is in `runs/review-final/`:
 - [Review status and scoring instructions](../review-final/INSTRUCTIONS.md)
 
 The second filename is retained for continuity. The file is not an
-independent review by Neil; its ratings are pending Ziqi's item-by-item check.
+independent review by Neil; Ziqi checked and accepted its ratings.

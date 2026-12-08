@@ -1,0 +1,56 @@
+{
+  "items": 80,
+  "per_reviewer": {
+    "ziqi": {
+      "systems": {
+        "model": {
+          "condition_contradiction": {
+            "n": 80,
+            "yes": 0,
+            "share_yes": 0.0
+          },
+          "details": {
+            "n": 80,
+            "counts": {
+              "coherent": 74,
+              "contradictory": 4,
+              "implausible": 2
+            },
+            "shares": {
+              "coherent": 0.925,
+              "contradictory": 0.05,
+              "implausible": 0.025
+            }
+          }
+        },
+        "retrieval": {
+          "condition_contradiction": {
+            "n": 80,
+            "yes": 0,
+            "share_yes": 0.0
+          },
+          "details": {
+            "n": 80,
+            "counts": {
+              "coherent": 68,
+              "contradictory": 4,
+              "implausible": 8
+            },
+            "shares": {
+              "coherent": 0.85,
+              "contradictory": 0.05,
+              "implausible": 0.1
+            }
+          }
+        }
+      },
+      "preference": {
+        "model": 35,
+        "retrieval": 23,
+        "tie": 22
+      },
+      "items_with_preference": 80
+    }
+  },
+  "agreement": null
+}

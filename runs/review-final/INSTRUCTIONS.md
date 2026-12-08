@@ -1,4 +1,4 @@
-# Final-model blinded review: two 40-item batches
+# Final-model blinded review: 80 items, one reviewer
 
 These sheets cover 80 distinct development records with rare condition tuples
 (5–20 training examples per tuple), at most one record per tuple. Items 1–40
@@ -13,16 +13,16 @@ output. A/B order was randomized with seed 4705. This checks the final trained
 model against retrieval; it does not compare uniform and frequency-aware
 training. Read `instructions.txt` for the labeling rubric.
 
-Ziqi personally checked and accepted the 40 ratings in `sheet_ziqi.csv`.
-The 40 ratings in `sheet_neil.csv` began as AI-proposed judgments and were
-added at Ziqi's request. They should be treated as pending Ziqi's item-by-item
-verification until that check is complete. Describe the process in the final
-report as AI-assisted annotation with human verification where it occurred;
-do not present either file as Neil's independent human annotation.
+The ratings in both sheets began as AI-proposed judgments. Ziqi personally
+checked and accepted all 80, including the 40 in `sheet_neil.csv`. Describe
+the process in the final report as AI-assisted annotation with human
+verification; do not present either file as Neil's independent human
+annotation. The scored aggregate is in `results.json`, with a short reading
+of the results in `RESULTS.md`. The unblinding key is kept out of GitHub.
 
-Once Ziqi has checked the second batch, restore the archived prediction file,
-regenerate the deterministic key in a temporary directory, combine the two
-sheets into one Ziqi sheet, and score it as **one reviewer**:
+To reproduce the scoring, restore the archived prediction file, regenerate
+the deterministic key in a temporary directory, combine the two sheets into
+one Ziqi sheet, and score it as **one reviewer**:
 
 ```bash
 tar -xzf runs/model_outputs.tar.gz \
