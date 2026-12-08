@@ -1,4 +1,4 @@
-# Final-model blinded review: pending human judgments
+# Final-model blinded review: Ziqi complete, Neil pending
 
 This set contains 40 development records with rare condition tuples (5–20
 training examples per tuple), with at most one record per tuple. Each pair is
@@ -9,15 +9,15 @@ against retrieval; it does not compare uniform and frequency-aware training.
 
 - Ziqi reviews `sheet_ziqi.csv`; Neil reviews `sheet_neil.csv`.
 - Read `instructions.txt` for the exact labeling rubric.
-- Review independently. Do not open the other person's judgments or the
-  answer key before both sheets are complete.
-- The checked-in sheets are **blank**. No human evaluation result or
-  inter-rater agreement is claimed yet.
+- Ziqi has checked and accepted all 40 ratings in `sheet_ziqi.csv`.
+- Neil's `sheet_neil.csv` remains blank. Neil should complete it independently
+  **without opening Ziqi's sheet** or the answer key first.
+- No two-reviewer result or inter-rater agreement is claimed yet.
 
-An AI-generated proposal for Ziqi's sheet is being kept outside this public
-repository for Ziqi to verify and revise. It must not be treated as Ziqi's
-human judgment until Ziqi has checked every row. Keeping the proposal out of
-GitHub also prevents it from influencing Neil's independent review.
+Ziqi's ratings began as proposed judgments and were personally reviewed and
+accepted by Ziqi before being added here. This process should be described in
+the final report as AI-assisted annotation with human verification, rather
+than as an unaided independent human annotation.
 
 After both human reviews are complete, restore the archived prediction file,
 regenerate the deterministic key in a temporary directory, then score:
