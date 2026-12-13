@@ -1,0 +1,8 @@
+{
+  "train_records": 9625,
+  "dev_records": 1219,
+  "synthetic_records": 0,
+  "source_train": "/Users/benziqi/Documents/Codex/2026-11-11/zhe/work/repro_check/rare_crash_project/data/processed/train.jsonl",
+  "source_dev": "/Users/benziqi/Documents/Codex/2026-11-11/zhe/work/repro_check/rare_crash_project/data/processed/dev.jsonl",
+  "test_used": false
+}
