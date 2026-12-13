@@ -39,7 +39,7 @@ def prompt(row):
     )
 
 
-def call_api(api_key, model, user_prompt, temperature):
+def call_openai(api_key, model, user_prompt, temperature):
     body = json.dumps({
         "model": model,
         "temperature": temperature,
@@ -53,6 +53,24 @@ def call_api(api_key, model, user_prompt, temperature):
     with urllib.request.urlopen(req, timeout=120) as response:
         payload = json.load(response)
     return payload["choices"][0]["message"]["content"].strip()
+
+
+def call_ollama(base_url, model, user_prompt, temperature):
+    """Call a local Ollama server; no cloud key or paid account is needed."""
+    body = json.dumps({
+        "model": model,
+        "stream": False,
+        "options": {"temperature": temperature},
+        "messages": [{"role": "system", "content": SYSTEM},
+                     {"role": "user", "content": user_prompt}],
+    }).encode()
+    req = urllib.request.Request(
+        base_url.rstrip("/") + "/api/chat", data=body,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=180) as response:
+        payload = json.load(response)
+    return payload["message"]["content"].strip()
 
 
 def validate(text, row):
@@ -78,6 +96,9 @@ def main():
     ap.add_argument("--out", required=True, help="accepted synthetic JSONL")
     ap.add_argument("--audit", required=True, help="all API attempts and validation")
     ap.add_argument("--model", default="gpt-4o-mini")
+    ap.add_argument("--backend", choices=["openai", "ollama"], default="openai")
+    ap.add_argument("--ollama-url", default="http://localhost:11434",
+                    help="local Ollama server URL")
     ap.add_argument("--variants", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--sleep", type=float, default=0.1)
@@ -86,7 +107,7 @@ def main():
     if args.variants < 1:
         ap.error("--variants must be positive")
     key = os.environ.get("OPENAI_API_KEY")
-    if not key:
+    if args.backend == "openai" and not key:
         raise SystemExit("OPENAI_API_KEY is required; no data was generated")
     conditions = [json.loads(line) for line in open(args.conditions, encoding="utf-8")]
     if args.max_conditions:
@@ -99,9 +120,13 @@ def main():
             for variant in range(args.variants):
                 record = {"source": "synthetic", "generator": args.model,
                           "source_id": row["source_id"], "condition_index": row["condition_index"],
+                          "backend": args.backend,
                           "variant": variant, **{k: row[k] for k in ("surface", "lighting", "vehicles", "primary_cause")}}
                 try:
-                    text = call_api(key, args.model, prompt(row), args.temperature)
+                    if args.backend == "ollama":
+                        text = call_ollama(args.ollama_url, args.model, prompt(row), args.temperature)
+                    else:
+                        text = call_openai(key, args.model, prompt(row), args.temperature)
                     ok, reason = validate(text, row)
                 except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
                     text, ok, reason = "", False, f"api_error:{type(exc).__name__}"
