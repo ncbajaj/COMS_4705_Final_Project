@@ -69,13 +69,13 @@ def call_openai(api_key, model, user_prompt, temperature):
     return payload["choices"][0]["message"]["content"].strip()
 
 
-def call_ollama(base_url, model, user_prompt, temperature):
+def call_ollama(base_url, model, user_prompt, temperature, max_tokens):
     """Call a local Ollama server; no cloud key or paid account is needed."""
     body = json.dumps({
         "model": model,
         "stream": False,
         "think": False,
-        "options": {"temperature": temperature},
+        "options": {"temperature": temperature, "num_predict": max_tokens},
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": user_prompt}],
     }).encode()
@@ -101,6 +101,12 @@ def clean_generated(text):
                   r"with secondary contributing cause (\1)", text)
     text = re.sub(r"with secondary contributing cause\s+(?!\()([^.)]+)(?=\.\s+Vehicle)",
                   r"with secondary contributing cause (\1)", text)
+    # Likewise, add the fixed template word when a local model writes
+    # "and light rain at the time" instead of "and light rain weather at the time".
+    text = re.sub(r"(lighting conditions and\s+)(.*?)(?=\s+at the time of the crash)",
+                  lambda m: m.group(1) + m.group(2).strip() +
+                  (" weather" if not m.group(2).strip().lower().endswith("weather") else ""),
+                  text, count=1, flags=re.I)
     return text
 
 
@@ -133,6 +139,8 @@ def main():
                     help="local Ollama server URL")
     ap.add_argument("--variants", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--max-tokens", type=int, default=256,
+                    help="maximum local-model output tokens")
     ap.add_argument("--sleep", type=float, default=0.1)
     ap.add_argument("--max-conditions", type=int, default=0)
     args = ap.parse_args()
@@ -156,7 +164,8 @@ def main():
                           "variant": variant, **{k: row[k] for k in ("surface", "lighting", "vehicles", "primary_cause")}}
                 try:
                     if args.backend == "ollama":
-                        text = call_ollama(args.ollama_url, args.model, prompt(row), args.temperature)
+                        text = call_ollama(args.ollama_url, args.model, prompt(row), args.temperature,
+                                           args.max_tokens)
                     else:
                         text = call_openai(key, args.model, prompt(row), args.temperature)
                     text = clean_generated(text)
