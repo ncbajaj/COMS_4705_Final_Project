@@ -10,5 +10,10 @@
   "sheets": {
     "sheet_ziqi.csv": "items 1-40; AI-proposed ratings checked and accepted by Ziqi",
     "sheet_neil.csv": "items 41-80; filename retained for continuity; AI-proposed ratings checked and accepted by Ziqi; not reviewed by Neil"
+  },
+  "automatic_metrics": {
+    "row_level": "runs/review-final/automatic_metrics.csv",
+    "summary": "runs/review-final/automatic_metrics.json",
+    "documentation": "runs/review-final/AUTOMATIC_METRICS.md"
   }
 }

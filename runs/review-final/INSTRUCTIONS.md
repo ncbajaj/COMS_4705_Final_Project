@@ -20,6 +20,11 @@ verification; do not present either file as Neil's independent human
 annotation. The scored aggregate is in `results.json`, with a short reading
 of the results in `RESULTS.md`. The unblinding key is kept out of GitHub.
 
+The additional objective metrics for all 80 examples are in
+`automatic_metrics.csv` and `automatic_metrics.json`, with definitions and
+aggregate results in `AUTOMATIC_METRICS.md`. They are computed from the saved
+outputs and do not replace the subjective human judgments.
+
 To reproduce the scoring, restore the archived prediction file, regenerate
 the deterministic key in a temporary directory, combine the two sheets into
 one Ziqi sheet, and score it as **one reviewer**:
