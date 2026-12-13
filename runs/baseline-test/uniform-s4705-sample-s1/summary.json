@@ -1,0 +1,146 @@
+{
+  "split": "test",
+  "prediction_file": "runs/gpu/eval-test/uniform-s4705-sample-s1/predictions.jsonl",
+  "records": 1199,
+  "outputs": 2398,
+  "systems": {
+    "model/all": {
+      "n": 1199,
+      "condition_adherence": 1.0,
+      "internal_consistency": 0.8849040867389492,
+      "complete_required_record": 0.9974979149291076,
+      "vehicle_count_consistent": 0.9974979149291076,
+      "event_fields_parseable": 1.0,
+      "text_complete": 0.8999165971643036,
+      "required_field_coverage": 1.0,
+      "vehicle_sentence_coverage": 0.9993744787322769,
+      "field_exact_accuracy": 0.6335041105683308,
+      "field_micro_f1": 0.6335041105683308,
+      "malformed_nan_rate": 0.015012510425354461,
+      "field_accuracy": {
+        "weather": 0.8573811509591326,
+        "road_layout": 0.2635529608006672,
+        "traffic_control": 0.44954128440366975,
+        "work_zone": 0.9674728940783986,
+        "secondary_cause": 0.23519599666388658,
+        "heading_relation": 0.6705587989991659,
+        "maneuvers": 0.9908256880733946
+      }
+    },
+    "model/nonrare": {
+      "n": 992,
+      "condition_adherence": 1.0,
+      "internal_consistency": 0.8870967741935484,
+      "complete_required_record": 0.998991935483871,
+      "vehicle_count_consistent": 0.998991935483871,
+      "event_fields_parseable": 1.0,
+      "text_complete": 0.8981854838709677,
+      "required_field_coverage": 1.0,
+      "vehicle_sentence_coverage": 0.9997479838709677,
+      "field_exact_accuracy": 0.6355126728110599,
+      "field_micro_f1": 0.6355126728110599,
+      "malformed_nan_rate": 0.011088709677419355,
+      "field_accuracy": {
+        "weather": 0.8840725806451613,
+        "road_layout": 0.25705645161290325,
+        "traffic_control": 0.4405241935483871,
+        "work_zone": 0.9637096774193549,
+        "secondary_cause": 0.24495967741935484,
+        "heading_relation": 0.6653225806451613,
+        "maneuvers": 0.9929435483870968
+      }
+    },
+    "model/rare": {
+      "n": 207,
+      "condition_adherence": 1.0,
+      "internal_consistency": 0.8743961352657005,
+      "complete_required_record": 0.9903381642512077,
+      "vehicle_count_consistent": 0.9903381642512077,
+      "event_fields_parseable": 1.0,
+      "text_complete": 0.9082125603864735,
+      "required_field_coverage": 1.0,
+      "vehicle_sentence_coverage": 0.9975845410628019,
+      "field_exact_accuracy": 0.6238785369220151,
+      "field_micro_f1": 0.6238785369220151,
+      "malformed_nan_rate": 0.033816425120772944,
+      "field_accuracy": {
+        "weather": 0.7294685990338164,
+        "road_layout": 0.2946859903381642,
+        "traffic_control": 0.4927536231884058,
+        "work_zone": 0.9855072463768116,
+        "secondary_cause": 0.18840579710144928,
+        "heading_relation": 0.6956521739130435,
+        "maneuvers": 0.9806763285024155
+      }
+    },
+    "retrieval/all": {
+      "n": 1199,
+      "condition_adherence": 0.9774812343619683,
+      "internal_consistency": 0.9716430358632193,
+      "complete_required_record": 0.9774812343619683,
+      "vehicle_count_consistent": 0.9774812343619683,
+      "event_fields_parseable": 0.9774812343619683,
+      "text_complete": 0.9774812343619683,
+      "required_field_coverage": 0.9774812343619683,
+      "vehicle_sentence_coverage": 0.9774812343619683,
+      "field_exact_accuracy": 0.6040748242583105,
+      "field_micro_f1": 0.6040748242583105,
+      "malformed_nan_rate": 0.005838198498748957,
+      "field_accuracy": {
+        "weather": 0.8131776480400333,
+        "road_layout": 0.2627189324437031,
+        "traffic_control": 0.4470391993327773,
+        "work_zone": 0.9349457881567973,
+        "secondary_cause": 0.2043369474562135,
+        "heading_relation": 0.6013344453711427,
+        "maneuvers": 0.9649708090075062
+      }
+    },
+    "retrieval/nonrare": {
+      "n": 992,
+      "condition_adherence": 0.9727822580645161,
+      "internal_consistency": 0.96875,
+      "complete_required_record": 0.9727822580645161,
+      "vehicle_count_consistent": 0.9727822580645161,
+      "event_fields_parseable": 0.9727822580645161,
+      "text_complete": 0.9727822580645161,
+      "required_field_coverage": 0.9727822580645161,
+      "vehicle_sentence_coverage": 0.9727822580645161,
+      "field_exact_accuracy": 0.6002304147465438,
+      "field_micro_f1": 0.6002304147465438,
+      "malformed_nan_rate": 0.004032258064516129,
+      "field_accuracy": {
+        "weather": 0.8366935483870968,
+        "road_layout": 0.2550403225806452,
+        "traffic_control": 0.43951612903225806,
+        "work_zone": 0.9243951612903226,
+        "secondary_cause": 0.18850806451612903,
+        "heading_relation": 0.59375,
+        "maneuvers": 0.9637096774193549
+      }
+    },
+    "retrieval/rare": {
+      "n": 207,
+      "condition_adherence": 1.0,
+      "internal_consistency": 0.9855072463768116,
+      "complete_required_record": 1.0,
+      "vehicle_count_consistent": 1.0,
+      "event_fields_parseable": 1.0,
+      "text_complete": 1.0,
+      "required_field_coverage": 1.0,
+      "vehicle_sentence_coverage": 1.0,
+      "field_exact_accuracy": 0.6224982746721878,
+      "field_micro_f1": 0.6224982746721878,
+      "malformed_nan_rate": 0.014492753623188406,
+      "field_accuracy": {
+        "weather": 0.7004830917874396,
+        "road_layout": 0.2995169082125604,
+        "traffic_control": 0.4830917874396135,
+        "work_zone": 0.9855072463768116,
+        "secondary_cause": 0.28019323671497587,
+        "heading_relation": 0.6376811594202898,
+        "maneuvers": 0.9710144927536232
+      }
+    }
+  }
+}

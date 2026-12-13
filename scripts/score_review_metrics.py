@@ -47,6 +47,26 @@ def vehicle_sentence_coverage(events):
 
 
 def score_output(output, reference, conditions):
+    if not output:
+        empty_matches = {f: False for f in REFERENCE_FIELDS}
+        return {
+            "condition_adherence": False,
+            "internal_consistency": False,
+            "required_field_coverage": 0.0,
+            "vehicle_sentence_coverage": 0.0,
+            "complete_required_record": False,
+            "field_exact_accuracy": 0.0,
+            "field_micro_f1": 0.0,
+            "vehicle_count_consistent": False,
+            "event_fields_parseable": False,
+            "text_complete": False,
+            "malformed_nan": False,
+            "missing_required_fields": ";".join(REQUIRED_FIELDS),
+            "internal_failure_reasons": "missing_output",
+            "field_matches": empty_matches,
+            "parsed_output": {k: None for k in REFERENCE_FIELDS},
+            "parsed_reference": {k: None for k in REFERENCE_FIELDS},
+        }
     events = parse_events(output)
     ref_events = parse_events(reference)
     parsed_conditions = parse_conditions(output)
