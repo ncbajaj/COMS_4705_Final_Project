@@ -9,6 +9,7 @@ outputs are written to the audit file but never to the accepted JSONL.
 import argparse
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -19,23 +20,36 @@ from rarecrash.events import parse_events
 
 
 SYSTEM = (
-    "You write one concise, factual crash narrative from structured conditions. "
-    "Use this exact order: road surface and lighting/weather sentence; road layout, "
-    "traffic control, and work-zone sentence; vehicle-count and primary-cause sentence; "
-    "then one complete sentence per vehicle when the count is 1, 2, or 3+. "
-    "Do not use the token nan. Do not add a heading, bullets, or commentary. "
+    "You write one concise crash narrative from structured conditions. Follow the "
+    "required template wording closely: start with 'The road surface was ... with ... "
+    "lighting conditions and ... weather at the time of the crash.' Then write "
+    "'The crash occurred on an ... with ... in place, and it was confirmed that the "
+    "crash did not occur in a work zone.' Then write 'The crash involved N vehicles. "
+    "The primary cause of the crash was CAUSE, with secondary contributing cause "
+    "(CAUSE).' Include complete Vehicle 0/1/2 sentences for a 3+ input. "
+    "For each vehicle use this exact form: 'Vehicle 0, a 2020 model, was moving "
+    "East and was traveling straight ahead before the crash.' Change only the "
+    "year, heading, and maneuver. Do not use the token nan. Do not add a heading, "
+    "bullets, or commentary. "
     "The narrative must end with a complete sentence."
 )
 
 
 def prompt(row):
+    surface = {"dry": "Dry", "wet": "Wet", "snow/slush": "Snow or slush", "ice": "Ice"}[row["surface"]]
+    lighting = {"daylight": "Daylight", "dark_lighted": "Darkness, Lighted Road",
+                "dark": "Darkness", "dusk": "Dusk", "dawn": "Dawn"}[row["lighting"]]
+    count = "3 or more (write 3 vehicle sentences)" if row["vehicles"] == "3+" else row["vehicles"]
     return (
-        "Generate one new narrative with exactly these input conditions:\n"
-        f"road surface: {row['surface']}\n"
-        f"lighting: {row['lighting']}\n"
-        f"vehicles: {row['vehicles']}\n"
+        "/no_think\nGenerate one new narrative with exactly these input conditions. Use the "
+        "literal surface and lighting values below in the first sentence:\n"
+        f"road surface: {surface}\n"
+        f"lighting: {lighting}\n"
+        f"vehicles: {count}\n"
         f"primary cause: {row['primary_cause']}\n"
-        "You may vary the unconditioned details, but never contradict these four fields."
+        "You may vary only unconditioned details such as weather, road layout, "
+        "traffic control, secondary cause, vehicle years, headings, and maneuvers. "
+        "Do not paraphrase the four input fields."
     )
 
 
@@ -60,6 +74,7 @@ def call_ollama(base_url, model, user_prompt, temperature):
     body = json.dumps({
         "model": model,
         "stream": False,
+        "think": False,
         "options": {"temperature": temperature},
         "messages": [{"role": "system", "content": SYSTEM},
                      {"role": "user", "content": user_prompt}],
@@ -73,7 +88,24 @@ def call_ollama(base_url, model, user_prompt, temperature):
     return payload["message"]["content"].strip()
 
 
+def clean_generated(text):
+    # Qwen3 may wrap its answer in a private reasoning block.  Keep only the
+    # final answer so reasoning words such as ``nan`` cannot affect validation.
+    if "</think>" in text:
+        text = text.rsplit("</think>", 1)[1].strip()
+    text = text.strip().strip("`").strip()
+    # Small surface-form repair only: some local instruct models omit the
+    # parentheses around the secondary cause even when the content is present.
+    # Do not invent or alter any event value.
+    text = re.sub(r"with secondary contributing cause\s+(?!\()([^.)]+)\)",
+                  r"with secondary contributing cause (\1)", text)
+    text = re.sub(r"with secondary contributing cause\s+(?!\()([^.)]+)(?=\.\s+Vehicle)",
+                  r"with secondary contributing cause (\1)", text)
+    return text
+
+
 def validate(text, row):
+    text = clean_generated(text)
     if not text or "nan" in text.lower():
         return False, "empty_or_nan"
     parsed = parse_conditions(text)
@@ -127,6 +159,7 @@ def main():
                         text = call_ollama(args.ollama_url, args.model, prompt(row), args.temperature)
                     else:
                         text = call_openai(key, args.model, prompt(row), args.temperature)
+                    text = clean_generated(text)
                     ok, reason = validate(text, row)
                 except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
                     text, ok, reason = "", False, f"api_error:{type(exc).__name__}"
