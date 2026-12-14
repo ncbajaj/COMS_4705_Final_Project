@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "all": {
+      "n": 1199,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8915326671935137,
+      "mean_output_tokens": 97.63302752293578,
+      "output_coverage": 1.0
+    },
+    "multi_vehicle": {
+      "n": 143,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8344991247035781,
+      "mean_output_tokens": 116.33566433566433,
+      "output_coverage": 1.0
+    }
+  },
+  "targeted_lora": {
+    "all": {
+      "n": 1199,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8890006198203387,
+      "mean_output_tokens": 98.78315262718932,
+      "output_coverage": 1.0
+    },
+    "multi_vehicle": {
+      "n": 143,
+      "all_fields_adherence": 1.0,
+      "field_adherence": {
+        "surface": 1.0,
+        "lighting": 1.0,
+        "vehicles": 1.0,
+        "primary_cause": 1.0
+      },
+      "mean_rouge_l_f1": 0.8356833333177688,
+      "mean_output_tokens": 117.1118881118881,
+      "output_coverage": 1.0
+    }
+  }
+}
