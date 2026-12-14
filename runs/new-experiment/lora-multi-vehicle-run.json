@@ -1,0 +1,96 @@
+{
+  "status": "targeted LoRA training run",
+  "base_model": "runs/new-experiment/baseline/model",
+  "target_vehicle_bucket": "3+",
+  "training_records_total": 9625,
+  "training_records_targeted": 981,
+  "dev_records_total": 1219,
+  "dev_records_targeted": 129,
+  "steps": 1000,
+  "best_step": 1000,
+  "best_target_dev_loss": 0.15531459003686904,
+  "batch_size": 16,
+  "grad_accum": 2,
+  "lr": 0.0001,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "seed": 4705,
+  "device": "cuda",
+  "torch": "2.9.0+cu128",
+  "transformers": "4.57.1",
+  "elapsed_seconds": 991.6,
+  "history": [
+    {
+      "step": 100,
+      "train_loss": 0.1886635571718216,
+      "multi_vehicle_dev_loss": 0.15704145282506943,
+      "best": true,
+      "elapsed_seconds": 98.8
+    },
+    {
+      "step": 200,
+      "train_loss": 0.17426086217164993,
+      "multi_vehicle_dev_loss": 0.15661600083112717,
+      "best": true,
+      "elapsed_seconds": 197.8
+    },
+    {
+      "step": 300,
+      "train_loss": 0.16719362884759903,
+      "multi_vehicle_dev_loss": 0.1561805635690689,
+      "best": true,
+      "elapsed_seconds": 296.7
+    },
+    {
+      "step": 400,
+      "train_loss": 0.13695085048675537,
+      "multi_vehicle_dev_loss": 0.1559964969754219,
+      "best": true,
+      "elapsed_seconds": 395.8
+    },
+    {
+      "step": 500,
+      "train_loss": 0.15290625765919685,
+      "multi_vehicle_dev_loss": 0.155641870200634,
+      "best": true,
+      "elapsed_seconds": 494.8
+    },
+    {
+      "step": 600,
+      "train_loss": 0.14454049617052078,
+      "multi_vehicle_dev_loss": 0.155884750187397,
+      "best": false,
+      "elapsed_seconds": 593.9
+    },
+    {
+      "step": 700,
+      "train_loss": 0.1540113165974617,
+      "multi_vehicle_dev_loss": 0.15596496909856797,
+      "best": false,
+      "elapsed_seconds": 692.9
+    },
+    {
+      "step": 800,
+      "train_loss": 0.1438816748559475,
+      "multi_vehicle_dev_loss": 0.1563088595867157,
+      "best": false,
+      "elapsed_seconds": 792.1
+    },
+    {
+      "step": 900,
+      "train_loss": 0.1885853037238121,
+      "multi_vehicle_dev_loss": 0.15582489371299743,
+      "best": false,
+      "elapsed_seconds": 890.9
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.20526490360498428,
+      "multi_vehicle_dev_loss": 0.15531459003686904,
+      "best": true,
+      "elapsed_seconds": 989.8
+    }
+  ],
+  "test_used": false
+}
