@@ -1,0 +1,275 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2019}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xparse}
+\usepackage{amsmath}
+\newif\ifshowinstructions
+\showinstructionsfalse
+\newcommand{\note}[1]{\ifshowinstructions#1\fi}
+\NewDocumentEnvironment{instructions}{+b}{\ifshowinstructions #1\par\fi}{}
+\NewDocumentCommand{\projecttitle}{m m m O{} O{}}{%
+\title{#1\\[0.7em]{\normalsize\normalfont Columbia COMS 4705 Final Project}\\[0.8em]
+\parbox{0.95\textwidth}{\normalfont\small\centering
+\textbf{Keywords:} \textit{#2}\par\vspace{0.4em}
+\textbf{TA Mentor:} #3%
+\if\relax\detokenize{#4}\relax\else\par\vspace{0.4em}\textbf{External Collaborators:} #4\fi
+\if\relax\detokenize{#5}\relax\else\par\vspace{0.4em}\textbf{Sharing Project:} #5\fi\par}}}
+\projecttitle{Conditional Crash Narrative Generation: Evaluation and Targeted Multi-Vehicle Adaptation}{data-to-text generation, rare crash scenarios, faithfulness, LoRA}{Minji}[][]
+\author{Ziqi Ben \\ Department of Computer Science \\ Columbia University \\ \texttt{zb2389@columbia.edu} \And Neil Chopra Bajaj \\ Department of Computer Science \\ Columbia University \\ \texttt{ncb2145@columbia.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rare crash-condition combinations are scarce, and a description must preserve the supplied facts. Retrieval reuses observed reports but cannot answer an unseen condition tuple; generation can cover new tuples but may introduce unfinished or inconsistent details. We study four-condition-to-narrative generation on the Illinois portion of SafeTraffic. An 80-item development review compares a FLAN-T5-base checkpoint with exact-condition retrieval. Both preserve the four input fields, but the checkpoint passes our structural consistency check on 72/80 outputs, versus 77/80 for retrieval. It matches 65.2\% of additional reference fields, versus 61.8\% for retrieval. On 143 held-out cases with at least three vehicles, full-data baseline A scores 0.8345 ROUGE-L F1 and targeted LoRA C scores 0.8357, a small gain of 0.0012. A random-subset LoRA control B was reported at 0.8345, but its run record and predictions were not archived, so the effect of targeted selection cannot be verified. The gain does not establish fewer vehicle contradictions. Our main finding is that reference overlap and input adherence should be reported alongside structural checks.
+\end{abstract}
+
+\section{Introduction}
+A useful crash description needs to do more than sound natural. If an input specifies three or more vehicles, the narrative should preserve that condition and describe the vehicles consistently. It should also distinguish supplied conditions from additional details that the generator chooses. This becomes harder when a training corpus contains many common configurations and relatively few examples of unusual combinations.
+
+Our motivation comes from the need for descriptions of uncommon traffic situations. These descriptions could support scenario organization or later simulation workflows. This project evaluates the language-generation step; a driving policy and its safety outcomes are outside the present experiment. Thus the intended application motivates the task, while the evidence we report concerns generated text.
+
+We use SafeTraffic, a public release associated with crash-risk assessment and policy analysis \cite{safe,zhao2025safe}. We reverse the direction of prediction: rather than predicting outcomes from narratives, we provide a small structured condition tuple and ask a language model to produce a narrative. This makes fidelity to the input measurable. It also creates an ambiguity: four conditions do not specify a unique crash. Two descriptions can satisfy the same input while differing in road layout, secondary cause, weather, or vehicle movements.
+
+Rules or templates can reliably repeat specified fields but offer limited variation \cite{dusek}; exact retrieval supplies an observed report but fails on unseen tuples and always copies a training narrative. Neural generation can vary its wording and supply an output for every tuple, yet a fluent sentence can still omit or contradict event details \cite{wiseman,dhingra}. We therefore compare coverage, input adherence, reference agreement, and internal consistency rather than relying on overlap alone.
+
+Our research question is whether a small adapted language model can preserve specified conditions while generating useful descriptions beyond copying a training record. We test two hypotheses. First, input adherence alone will miss incomplete or internally inconsistent narratives. Second, after identifying multi-vehicle realization as a development-set concern, adaptation on training records involving three or more vehicles may improve reference overlap relative to the full-data baseline A on that subset. A random-subset LoRA control B would test whether any gain comes from targeted selection rather than additional optimization, but its saved evidence is incomplete. We use LoRA \cite{hu} for the targeted update.
+
+We contribute a reproducible preparation and evaluation pipeline, an audit of 80 development conditions under explicit content checks, and a targeted adaptation comparison. The audit finds different strengths: the development checkpoint matches more additional reference fields, while retrieval more often passes the punctuation/parentheses check. Targeted LoRA C yields a modest overlap increase over archived baseline A on multi-vehicle test cases. The team reports the same score as A for random-subset control B, whose run cannot be independently verified. These findings motivate reporting several properties separately.
+
+\section{Related Works}
+\paragraph{Data-to-text and content fidelity.}
+The E2E NLG Challenge compared templates and learned generators for structured inputs, highlighting the tension between fluent, varied text and accurate slot realization \cite{dusek}. Wiseman et al. showed that data-to-document systems can produce plausible text with unsupported facts \cite{wiseman}. PARENT addresses divergent references by comparing generated text with both source data and a reference \cite{dhingra}. Our inputs have only four fields, so a reference cannot determine every extra crash detail; this motivates separating input adherence from reference-field agreement.
+
+\paragraph{Traffic setting and model choice.}
+SafeTraffic Copilot uses crash narratives and other data for outcome prediction and factor attribution \cite{zhao2025safe}. We instead generate a narrative from selected structured conditions and check whether it preserves them. T5 and FLAN-T5 provide established text-to-text checkpoints for this task \cite{raffel,chung}. LoRA adapts a frozen checkpoint with low-rank updates \cite{hu}; here it lets us compare a multi-vehicle training subset with a random subset. These techniques are existing tools, while the reverse task and diagnostic evaluation are our project work.
+
+\paragraph{Evaluation.}
+ROUGE measures reference overlap \cite{lin}, but high overlap need not mean a complete or consistent event. We supplement it with parsed fields and a structural check. Nucleus sampling supports the varied development outputs \cite{holtzman}; the final model comparison uses greedy decoding. Our rule-based checks still do not validate physical crash realism.
+
+\section{Approach}
+\subsection{Task, input, and output}
+Let $x=(s,l,v,c)$ denote road surface, lighting, vehicle-count bucket, and primary cause. The generator learns $p_\theta(y\mid x)$ for narrative span $y$. Surface values are Dry, Wet, Snow or slush, and Ice. Lighting values are Daylight, Darkness with road lighting, Darkness, Dusk, and Dawn. Vehicle buckets are 1, 2, and 3+; 3+ means at least three vehicles, not exactly three. Primary cause uses retained source categories.
+
+The following exact-format input corresponds to training record 40951:
+\begin{quote}\small
+Write a short, coherent crash narrative with these conditions: road surface = Dry; lighting = Darkness, Lighted Road; vehicles = 2; primary cause = Driving On Wrong Side/Wrong Way.
+\end{quote}
+The target begins with the road-surface sentence and ends before the first driver-description marker. The corresponding reference below is truncated after the secondary cause for space; training also includes the vehicle movement descriptions.
+\begin{quote}\small
+The road surface was Dry with Darkness, Lighted Road lighting conditions and Clear weather at the time of the crash. The crash occurred on a Not Divided Two-way with Traffic Signal in place, and it was confirmed that the crash did not occur in a work zone. The crash involved 2 vehicles. The primary cause of the crash was Driving On Wrong Side/Wrong Way, with secondary contributing cause (Failing to Reduce Speed to Avoid Crash).
+\end{quote}
+Driver-description paragraphs are excluded to reduce unrelated personal attributes.
+
+The input is partial, so the reference is one possible realization rather than a unique correct answer. Writing Wet when the input specifies Dry is a direct violation. Choosing a road layout different from the reference may instead be an acceptable alternative. Reference-field accuracy therefore measures reconstruction of a particular source record, while input adherence measures satisfaction of supplied conditions.
+
+\subsection{Objective and baselines}
+We use teacher-forced training, where the decoder receives the reference prefix. The objective is mean token cross-entropy over non-padding target positions:
+\begin{equation}
+\mathcal{L}(\theta)=-\frac{1}{N_{\mathrm{tok}}}\sum_i\sum_{t\in M_i}\log p_\theta(y_{i,t}\mid y_{i,<t},x_i),
+\end{equation}
+where $M_i$ contains the non-padding target positions and $N_{\mathrm{tok}}=\sum_i|M_i|$. Padding labels are ignored. Lower teacher-forced loss means higher probability on reference tokens; it does not directly establish the quality of freely decoded text.
+
+Our non-neural baseline is exact-condition retrieval. We group training targets by the complete tuple and return the first target in stored training order for the matching tuple. If no exact match exists, retrieval returns no output. There is no nearest-neighbor fallback. This is deterministic, easy to reproduce, and useful for testing whether trained checkpoint A adds value beyond selecting a source narrative. Its copy rate is necessarily 100\% among returned outputs.
+
+\subsection{Targeted LoRA}
+We start the targeted experiment from the fully fine-tuned FLAN-T5-base checkpoint. An adapted projection is $W'=W+(\alpha/r)UV$, with original weights $W$ frozen and trainable low-rank matrices $U,V$ \cite{hu}. We adapt query and value projections, using rank 8, alpha 16, and dropout 0.05. The adapter is saved and can be merged for ordinary inference.
+
+We call the full-data checkpoint A. The intended matched LoRA control B draws 981 records uniformly without replacement from the 9,625-record training split using \texttt{random.Random(4705).sample(train, 981)}; method C uses all 981 training records with $v=3+$. Comparing B and C is meant to isolate selection of multi-vehicle examples from the effect of further training. Both adapters sample batches with replacement from their respective pools and use the same 129-record multi-vehicle development subset for checkpoint selection. The 143 multi-vehicle test records are held out for final evaluation. Reviewed outputs, development targets, and test references are not used for gradient updates. The 78 synthetic examples explored earlier were excluded.
+
+\begin{figure}[b]
+\centering
+\fbox{\parbox{0.93\linewidth}{\centering\small SafeTraffic Illinois $\rightarrow$ fixed train/dev/test split $\rightarrow$ A: full-data FLAN-T5-base\\[0.3em] A $\rightarrow$ B: random 981-record LoRA \hspace{1em} A $\rightarrow$ C: 981-record multi-vehicle LoRA\\[0.3em] A, B, C $\rightarrow$ same 143-case multi-vehicle ROUGE-L test}}
+\caption{Experiment flow. The B and C paths change the LoRA training pool while keeping the evaluation subset fixed.}
+\label{fig:flow}
+\end{figure}
+
+\section{Experiments}
+\subsection{Data preparation and stages}
+We use SafeTraffic v0.1.0 \cite{safe}. From 14,814 Illinois IDs, preparation excludes 500 outside the condition schema, 2,185 with unknown causes, and 86 duplicate targets. The retained 12,043 records are split deterministically using SHA256 of the prefix \texttt{rarecrash-v1:} followed by the crash ID, with 80/10/10 proportions. Table~\ref{tab:data} reports the resulting sizes. Archive and processed-file checksums make preparation reproducible across teammates.
+
+\begin{table}[t]
+\centering
+\caption{Split sizes. Targeted subsets are contained in the full splits, not additional records.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Subset & Train & Development & Test \\
+\midrule
+All retained records & 9,625 & 1,219 & 1,199 \\
+Three-or-more-vehicle records & 981 & 129 & 143 \\
+Rare tuples (frequency 5--20) & 1,585 & 196 & 207 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A rare tuple has between 5 and 20 occurrences in the training split. There are 156 such training tuples. This is rarity within our filtered corpus, not a measured real-world crash frequency. Zero-count tuples are a separate generalization problem. Frequencies are computed from training only, so evaluation counts cannot influence this definition.
+
+The work has three stages, summarized in Figure~\ref{fig:flow}. An early FLAN-T5-small pilot used 256 records drawn without replacement with seed 4705 as a pipeline test. The 80-condition development audit used sampled outputs from a fully trained FLAN-T5-base development run whose batches sampled all 9,625 records uniformly. Its saved outputs do not identify the final A checkpoint, so we treat the audit checkpoint and A as separate runs; it was not the small pilot. The final experiment trains A on all training records, then considers LoRA adaptation on a random (B) or multi-vehicle (C) subset. The audit guided this choice; it is not an independent final test.
+
+\subsection{Training settings and decoding}
+Table~\ref{tab:settings} summarizes the training settings. The B/C protocol uses the same starting A checkpoint, AdamW, token-level cross-entropy, seed 4705, and LoRA settings; only pool selection differs. Batches are sampled with replacement. Gradient accumulation divides each 16-record update into two microbatches of eight. Inputs are capped at 96 tokens and targets at 192. A is selected by full development loss every 250 steps; adapters use the same 129 multi-vehicle development records every 100 steps. Rank 8 limits trainable capacity; dropout 0.05 regularizes the adapter. Both fit on a 15-GB T4. The learning rates are practical choices rather than the result of a hyperparameter sweep. Recorded times are 71.3 minutes for A and 16.5 minutes for C; a separate B runtime is unavailable.
+
+\begin{table}[t]
+\centering
+\caption{Final training settings. The LoRA column applies to both B and C, which differ only in their training pools; all runs use seed 4705 and AdamW.}
+\label{tab:settings}
+\begin{tabular}{lrr}
+\toprule
+Setting & Full fine-tuning & LoRA (B and C) \\
+\midrule
+Training pool & 9,625 & 981 \\
+Updates & 3,000 & 1,000 \\
+Learning rate & $3\times10^{-4}$ & $1\times10^{-4}$ \\
+Records per optimizer update & 16 & 16 \\
+Microbatches per update & 2 & 2 \\
+Selection development pool & 1,219 & 129 \\
+Evaluation interval & 250 & 100 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+A and C achieve their best recorded selection losses at their final updates (3,000 and 1,000). B uses the same multi-vehicle development criterion as C. A's teacher-forced full-development loss is 0.1232; C's best multi-vehicle development loss is 0.1553. Because these losses use different subsets, they are not a direct quality comparison.
+
+The final test comparison uses greedy decoding, one beam, and at most 192 new tokens. Development review used nucleus sampling ($p=0.9$, temperature 1.0) \cite{holtzman}. We keep sampled development results separate from greedy test results.
+
+Our code implements preparation, sampling, retrieval, field extraction, and scoring. We use pretrained models and training components from Transformers \cite{wolf}, and LoRA from PEFT \cite{peft}. The project repository stores the implementation and run metadata: \url{https://github.com/ncbajaj/COMS_4705_Final_Project}. These dependencies and model architectures are existing tools; the task construction and evaluation integration are project work.
+
+\subsection{Evaluation definitions}
+\paragraph{Output coverage and input adherence.}
+Output coverage is the fraction of requested examples with a nonempty returned narrative. Adherence extracts $s,l,v,c$ and checks exact agreement with the prompt. All-fields adherence requires all four matches. Cause matching ignores spacing and case to tolerate source formatting artifacts. Missing outputs or unrecognized conditions fail. This differs from required-field coverage within an output.
+
+\paragraph{Overlap and copying.}
+ROUGE-L F1 measures the longest common subsequence shared with one reference \cite{lin}. We average per-example scores and assign zero to a missing output. Copy rate is the fraction identical to a training target under evaluation normalization. High overlap can reward source templates without establishing event validity.
+
+\paragraph{Reference-field accuracy.}
+The development audit extracts weather, road layout, traffic control, work zone, secondary cause, heading relation, and maneuvers from output and reference. Accuracy is the fraction of these seven slots matching after normalization. It measures reconstruction of one source record rather than correctness of every unspecified event detail.
+
+\paragraph{Required fields and internal consistency.}
+Required-field coverage checks presence of six fields: weather, road layout, traffic control, work zone, secondary cause, and stated vehicle count. It measures the fraction that can be extracted regardless of reference agreement. A separate check compares the declared vehicle count with the vehicle descriptions under the parser's count rules. Internal consistency requires event parseability, a passed count check, terminal punctuation, balanced parentheses, and absence of a literal nan placeholder. These are reproducible structural checks, not a physical plausibility test.
+
+\paragraph{Qualitative evaluation.}
+The review includes 80 rare development conditions with two outputs each. Blinded ordering hides model versus retrieval identity. AI-proposed categorical judgments were checked by one author; the two sheet filenames do not imply two independent annotators. The saved ratings classify extra details as coherent, contradictory, or implausible and record pairwise preference. No separate numeric fluency ratings were retained. We do not claim inter-annotator agreement.
+
+\section{Results and Analysis}
+\subsection{Development audit}
+Table~\ref{tab:audit} compares the FLAN-T5-base development checkpoint with retrieval on the same 80 conditions. Both preserve all four supplied fields and include the required fields. Nevertheless, the development checkpoint passes structural consistency on 72/80 outputs and retrieval on 77/80. Seven generated outputs fail the punctuation/parentheses check; one fails vehicle-count consistency and one contains nan. These overlapping categories are not distinct failed records.
+
+\begin{table}[t]
+\centering
+\caption{Automatic audit of 80 rare development conditions per system. Percentages describe saved sampled development outputs, separate from final greedy test evaluation.}
+\label{tab:audit}
+\begin{tabular}{lrr}
+\toprule
+Metric & Dev. checkpoint & Retrieval \\
+\midrule
+Input adherence & 100.0 & 100.0 \\
+Required-field coverage & 100.0 & 100.0 \\
+Internal consistency & 90.0 & 96.25 \\
+Vehicle-count consistency & 98.75 & 100.0 \\
+Punctuation/parentheses check & 91.25 & 100.0 \\
+Reference-field accuracy & 65.18 & 61.79 \\
+Literal nan rate (lower is better) & 1.25 & 3.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This explains why adherence is not enough. A narrative can state the requested bucket early and omit a vehicle description later. The condition parser sees the correct bucket, while the structural check catches the mismatch. Similarly, all required fields can occur before a final phrase is cut off. Perfect field presence therefore does not establish that the entire narrative is complete.
+
+The development checkpoint matches 65.18\% of additional reference slots versus retrieval's 61.79\%. The weakest fields are road layout (30.0\% versus 28.75\%) and secondary cause (27.5\% versus 18.75\%). These fields are absent from the input, so low reference agreement may reflect underdetermination rather than violation. Work-zone agreement is high (98.75\% versus 97.5\%), which may reflect a frequent default. Aggregate accuracy must therefore be interpreted alongside the individual fields.
+
+The checked categorical review found coherent extra details in 74/80 development-checkpoint outputs versus 68/80 retrieval outputs, and implausible details in 2/80 versus 8/80. The author preferred the development checkpoint in 35 pairs, retrieval in 23, and tied 22; a two-sided sign test on the 58 non-ties gives $p=0.148$. These development judgments suggest a possible quality advantage but do not establish a clear human preference difference.
+
+\subsection{Baseline versus retrieval on test data}
+Table~\ref{tab:test} reports A and retrieval on 1,199 test records, including 207 rare cases. On rare inputs A reaches 0.8874 ROUGE-L F1 versus 0.8646 for retrieval. Both have full output coverage and input adherence there. A copies 1.45\% of rare outputs, while retrieval copies every returned target by construction.
+
+\begin{table}[t]
+\centering
+\caption{Final greedy A-versus-retrieval comparison. Coverage, input adherence (Adh.), and copy rate use all requested examples as denominator; retrieval copies every returned output.}
+\label{tab:test}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Subset & System & ROUGE-L & Coverage & Adh. & Copy rate \\
+\midrule
+All ($n=1,199$) & A: FLAN-T5-base & 0.8915 & 100.0\% & 100.0\% & 3.75\% \\
+& Retrieval & 0.8478 & 97.75\% & 97.75\% & 97.75\% \\
+Rare ($n=207$) & A: FLAN-T5-base & 0.8874 & 100.0\% & 100.0\% & 1.45\% \\
+& Retrieval & 0.8646 & 100.0\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier small-model pilot had rare-development ROUGE-L F1 about 0.841 versus 0.858 for retrieval. Those values motivated closer inspection of copying and content. They should not be directly compared with the final table: model size, training scale, split, and decoding all differ. The matched final table is the evidence for the final baseline comparison.
+
+Retrieval provides an observed narrative for conditions seen in training, but returns the same target for repeated identical tuples and no output for missing tuples. Generation returns text for every test input and matches reference wording more closely on average. Neither result establishes greater physical realism, because that property has not been independently validated.
+
+\subsection{Targeted multi-vehicle adaptation}
+The development investigation motivated a focus on vehicle count, but a single count discrepancy in the 80-output automatic audit is insufficient to establish a general conditional failure rate. We define the intervention using the input bucket, rather than selecting only individual failed outputs: all 981 three-or-more-vehicle training records form the adaptation pool, and all 143 corresponding test records are evaluated.
+
+\begin{table}[t]
+\centering
+\caption{Greedy comparison on 143 held-out three-or-more-vehicle cases. A and C scores come from archived evaluations; B is team-reported.}
+\label{tab:lora}
+\begin{tabular}{lr}
+\toprule
+System & ROUGE-L F1 \\
+\midrule
+A: Full-data baseline & 0.8345 \\
+B: Random-subset LoRA & 0.8345 \\
+C: Targeted LoRA & 0.8357 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lora} shows a 0.0012 ROUGE-L F1 increase from A to C, consistent with our second hypothesis, although A already saw the 981 multi-vehicle examples during full-data training. The team reports the same 0.8345 score for B, but its run metadata and predictions are not archived. Thus we can verify A--C, but cannot independently verify whether targeted selection helps more than an equally long random-subset LoRA update. The test gain is only 0.12 percentage points.
+
+This difference does not demonstrate fewer internal contradictions: the archived A--C comparison reports reference overlap and input adherence but no fresh structural audit of all vehicle descriptions. We have no multi-seed significance test. Our first hypothesis is supported by the development audit: perfect input adherence coexists with eight structurally inconsistent outputs from the development checkpoint.
+
+\subsection{Failure modes and practical lessons}
+The following excerpts come from the 80-item review of the development checkpoint; each input lists surface, lighting, vehicle bucket, and cause.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{Truncation (ID 14404):} Dry; Daylight; 3+; Distraction--From Inside Vehicle. The output states ``3 vehicles'' but ends ``four male passengers, aged 30, 11,''. The final clause is unfinished.
+\item \textbf{Vehicle description (ID 87618):} Dry; Daylight; 3+; Under the Influence of Alcohol/Drugs. The output states ``4 vehicles'' and starts descriptions numbered from Vehicle 0. It reaches ``Vehicle 3, a (UNK) model,'' but stops before describing that fourth vehicle; the structural count check fails.
+\item \textbf{Malformed placeholder (ID 36758):} Dry; Daylight; 1; Vision Obscured. The output ends ``a unknown-year-old female, seated in the nan.'' The parser flags the literal placeholder.
+\end{itemize}
+Cause names in the latter two input summaries are shortened for space. The examples show why an early mention of the right bucket does not guarantee a finished, coherent narrative. Raising the decoding limit may reduce truncation, but we have not tested it.
+
+Source artifacts affect both systems. Retrieval can copy nan or malformed details, while a generator may reproduce those artifacts or produce incomplete phrases. Applying identical checks makes the comparison fairer. At the same time, road-layout and secondary-cause differences should remain distinct from direct prompt contradictions because the input leaves those details unspecified.
+
+Diversity needs similar care: different wording is not necessarily a different scenario. A future study could parse event signatures and count distinct valid signatures per condition, considering only outputs passing adherence and consistency checks. The current greedy adapter comparison does not establish a diversity gain. The practical contribution is a diagnostic procedure that identifies what each metric can and cannot support.
+
+\section{Conclusion}
+We built a reproducible pipeline for generating narratives from four crash conditions and compared it with exact-condition retrieval. The 80-condition development audit shows that perfect adherence and field presence can coexist with incomplete or inconsistent text. Field analysis also reveals which unspecified details are difficult to reconstruct from a partial input.
+
+The full-data baseline A exceeds retrieval in rare-test ROUGE-L with far fewer exact training copies. Targeted LoRA C using 981 real multi-vehicle records improves ROUGE-L F1 by 0.0012 over A on 143 matching test cases; the team reports the same score for random-subset control B as for A, but B's artifacts are unavailable. This small gain does not demonstrate that the original vehicle-count problem was solved. Input adherence, internal consistency, reference reconstruction, and availability measure different properties.
+
+Limitations include template-like source text, rule-based extraction, one reference per condition, no archived B predictions, and no independent multi-annotator or downstream driving evaluation. Future work should archive the B run, compare B and C on structural consistency, validate extraction against manual field labels, repeat adaptation across seeds, and measure valid event diversity.
+
+\paragraph{Team contributions}
+Ziqi Ben developed the evaluation workflow, checked AI-assisted review suggestions, analyzed error patterns, and ran targeted adaptation and report preparation. Neil Chopra Bajaj developed and ran the earlier training experiments and contributed to project design and discussion of results.
+
+\begin{thebibliography}{12}
+\bibitem{safe} Puw242 and Yang Zhao. Puw242/SafeTraffic: Release for paper version, v0.1.0. Zenodo, 2025. \url{https://doi.org/10.5281/zenodo.16896765}.
+\bibitem{raffel} Colin Raffel et al. Exploring the limits of transfer learning with a unified text-to-text transformer. \emph{JMLR}, 21(140):1--67, 2020.
+\bibitem{chung} Hyung Won Chung et al. Scaling instruction-finetuned language models. arXiv:2210.11416, 2022. \url{https://arxiv.org/abs/2210.11416}.
+\bibitem{hu} Edward J. Hu et al. LoRA: Low-rank adaptation of large language models. \emph{ICLR}, 2022. \url{https://arxiv.org/abs/2106.09685}.
+\bibitem{holtzman} Ari Holtzman et al. The curious case of neural text degeneration. \emph{ICLR}, 2020. \url{https://arxiv.org/abs/1904.09751}.
+\bibitem{lin} Chin-Yew Lin. ROUGE: A package for automatic evaluation of summaries. \emph{Text Summarization Branches Out}, pp. 74--81, 2004. \url{https://aclanthology.org/W04-1013/}.
+\bibitem{wolf} Thomas Wolf et al. Transformers: State-of-the-art natural language processing. \emph{EMNLP: System Demonstrations}, pp. 38--45, 2020.
+\bibitem{peft} Hugging Face. PEFT: Parameter-efficient fine-tuning. \url{https://github.com/huggingface/peft}.
+\bibitem{dusek} Ond\v{r}ej Du\v{s}ek, Jekaterina Novikova, and Verena Rieser. Findings of the E2E NLG Challenge. \emph{INLG}, pp. 322--328, 2018. \url{https://aclanthology.org/W18-6539/}.
+\bibitem{wiseman} Sam Wiseman, Stuart M. Shieber, and Alexander M. Rush. Challenges in Data-to-Document Generation. \emph{EMNLP}, pp. 2253--2263, 2017. \url{https://aclanthology.org/D17-1239/}.
+\bibitem{dhingra} Bhuwan Dhingra et al. Handling Divergent Reference Texts when Evaluating Table-to-Text Generation. \emph{ACL}, pp. 4884--4895, 2019. \url{https://aclanthology.org/P19-1483/}.
+\bibitem{zhao2025safe} Yang Zhao et al. SafeTraffic Copilot: Adapting Large Language Models for Trustworthy Traffic Safety Assessments and Decision Interventions. \emph{Nature Communications}, 16:8846, 2025. \url{https://doi.org/10.1038/s41467-025-64574-w}.
+\end{thebibliography}
+\end{document}
