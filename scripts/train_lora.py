@@ -28,6 +28,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--vehicles", default="3+",
                     help="target vehicle bucket; default is the multi-vehicle error pattern")
+    ap.add_argument("--pool", choices=["targeted", "random"], default="targeted",
+                    help="targeted: train on the vehicle bucket only (method C); random: "
+                         "train on a uniform random sample of the same size from all "
+                         "training records (control B). Checkpoint selection uses the "
+                         "bucket's dev records either way.")
     ap.add_argument("--steps", type=int, default=1000)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--grad-accum", type=int, default=2)
@@ -71,6 +76,8 @@ def main():
     train_all = load_jsonl(base / "train.jsonl")
     dev_all = load_jsonl(base / "dev.jsonl")
     train = [r for r in train_all if r["vehicles"] == args.vehicles]
+    if args.pool == "random":
+        train = random.Random(args.seed).sample(train_all, len(train))
     dev_target = [r for r in dev_all if r["vehicles"] == args.vehicles]
     if not train or not dev_target:
         raise ValueError(f"no records for vehicles={args.vehicles!r}")
@@ -158,7 +165,11 @@ def main():
     merged.save_pretrained(out / "model")
     tokenizer.save_pretrained(out / "model")
     result = {
-        "status": "targeted LoRA training run",
+        "status": ("targeted LoRA training run" if args.pool == "targeted"
+                   else "random-subset LoRA control run"),
+        "pool": args.pool,
+        "pool_vehicle_counts": {v: sum(r["vehicles"] == v for r in train)
+                                for v in sorted({r["vehicles"] for r in train})},
         "base_model": str(args.base_model), "target_vehicle_bucket": args.vehicles,
         "training_records_total": len(train_all), "training_records_targeted": len(train),
         "dev_records_total": len(dev_all), "dev_records_targeted": len(dev_target),
